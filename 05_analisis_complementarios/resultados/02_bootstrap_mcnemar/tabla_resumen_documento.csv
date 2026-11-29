@@ -1,0 +1,4 @@
+﻿comparacion,Exactitud balanceada,F1-macro,McNemar p (Holm),Aleatorización F1 p (Holm)
+RLM − RF,+0.118 [+0.040; +0.203],+0.016 [-0.049; +0.089],0.015,1.0
+RLM − XGB,+0.105 [+0.015; +0.199],+0.008 [-0.066; +0.084],0.015,1.0
+RF − XGB,-0.013 [-0.076; +0.046],-0.009 [-0.067; +0.044],1.0,1.0

@@ -1,0 +1,11 @@
+﻿control,resultado,detalle
+1. Copias de bases imputadas idénticas entre carpetas,OK,30 archivos comparados
+"2. Partición 1.047/263 sin solapamiento, sin faltantes y misma respuesta en las 5 bases",OK,
+3. Imputaciones distintas entre sí; defectos sin cambios,OK,
+"4. Mismos 15 pliegues (3 repeticiones × 5) en RLM, RF y XGBoost",OK,
+5. id_registro = fila de LeDoux (puntaje y defectos),OK,"9 países recodificados en la limpieza (sección 7.1.2.1, p. 62–63)"
+6. Predicciones guardadas reproducen el F1-macro de prueba del documento,OK,
+7a. Huellas SHA-256 de los modelos RLM y XGBoost iguales a las registradas,OK,
+7b. RLM: reentrenado reproduce las probabilidades de prueba,OK,diferencia máxima 2.2e-16
+7b. RF: cargado reproduce las probabilidades de prueba,OK,diferencia máxima 3.3e-16
+7b. XGB: cargado reproduce las probabilidades de prueba,OK,diferencia máxima 1.1e-07

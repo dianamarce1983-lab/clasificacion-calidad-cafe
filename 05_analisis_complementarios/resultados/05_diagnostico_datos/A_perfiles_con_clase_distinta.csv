@@ -1,0 +1,25 @@
+﻿pais_origen,altitud_metros,variedad,metodo_procesamiento,humedad,defectos_categoria_1,defectos_categoria_2,color,n,n_clases,puntaje_min,puntaje_max,n_clase_mayoritaria,en_prueba,clases,rango_puntaje,cruza_corte_a_menos_de_1
+United States (Hawaii),,,,,0,0,,7,3,78.58,85.08,5,2,No esp. 1 · Estándar 5 · Alta 1,6.5,True
+Guatemala,1310.64,Bourbon,Washed / Wet,0.11,0,2,Green,5,2,77.83,84.5,4,0,No esp. 1 · Estándar 4,6.67,False
+Guatemala,1219.2,Bourbon,Washed / Wet,0.1,0,1,Green,4,2,79.67,83.83,3,2,No esp. 1 · Estándar 3,4.16,True
+Ethiopia,,,,0.05,0,2,,4,2,80.0,87.33,3,1,Estándar 1 · Alta 3,7.33,False
+Guatemala,1219.2,Bourbon,Washed / Wet,0.1,0,2,Green,3,2,79.42,82.58,2,1,No esp. 1 · Estándar 2,3.16,True
+Thailand,800.0,,Washed / Wet,0.12,0,0,Green,3,2,79.75,82.58,2,0,No esp. 1 · Estándar 2,2.83,True
+Brazil,890.0,Bourbon,Natural / Dry,,0,3,Green,2,2,77.33,83.92,1,0,No esp. 1 · Estándar 1,6.59,False
+Brazil,1100.0,Mundo Novo,Natural / Dry,0.12,0,3,Green,2,2,81.92,85.0,1,0,Estándar 1 · Alta 1,3.08,True
+Guatemala,1219.2,Bourbon,Washed / Wet,0.1,0,0,Green,2,2,79.17,81.5,1,0,No esp. 1 · Estándar 1,2.33,True
+Costa Rica,1300.0,Caturra,Washed / Wet,,0,0,Blue-Green,2,2,82.08,86.33,1,0,Estándar 1 · Alta 1,4.25,False
+Brazil,,,,0.11,0,0,Green,2,2,73.5,82.42,1,0,No esp. 1 · Estándar 1,8.92,False
+Costa Rica,1300.0,Caturra,Washed / Wet,0.11,0,2,Green,2,2,82.08,87.17,1,1,Estándar 1 · Alta 1,5.09,False
+Guatemala,1700.0,Bourbon,Washed / Wet,0.1,0,2,Green,2,2,79.83,82.42,1,0,No esp. 1 · Estándar 1,2.59,True
+Honduras,1650.0,Catuai,Washed / Wet,0.11,0,5,Green,2,2,79.17,80.5,1,0,No esp. 1 · Estándar 1,1.33,True
+Guatemala,1310.64,Bourbon,Washed / Wet,0.11,1,4,Green,2,2,78.33,80.33,1,1,No esp. 1 · Estándar 1,2.0,True
+Guatemala,1700.0,Bourbon,Washed / Wet,0.1,0,1,Green,2,2,79.08,81.67,1,1,No esp. 1 · Estándar 1,2.59,True
+Mexico,1400.0,Typica,Washed / Wet,0.12,0,6,Green,2,2,79.67,81.67,1,0,No esp. 1 · Estándar 1,2.0,True
+Mexico,1300.0,Typica,Washed / Wet,0.12,0,3,Green,2,2,79.83,82.33,1,0,No esp. 1 · Estándar 1,2.5,True
+Uganda,1650.0,SL14,Natural / Dry,0.12,0,0,Green,2,2,82.58,85.92,1,0,Estándar 1 · Alta 1,3.34,True
+Taiwan,800.0,Typica,Washed / Wet,0.1,0,0,Green,2,2,78.58,83.25,1,0,No esp. 1 · Estándar 1,4.67,False
+Uganda,1800.0,SL14,Washed / Wet,0.11,0,1,Green,2,2,83.42,85.0,1,1,Estándar 1 · Alta 1,1.58,True
+United States (Hawaii),,Hawaiian Kona,Natural / Dry,0.1,0,0,Bluish-Green,2,2,78.33,83.08,1,1,No esp. 1 · Estándar 1,4.75,False
+United States (Hawaii),,Hawaiian Kona,Natural / Dry,,1,4,,2,2,83.08,86.25,1,0,Estándar 1 · Alta 1,3.17,False
+United States (Hawaii),,,,,0,1,,2,2,83.0,85.0,1,1,Estándar 1 · Alta 1,2.0,True
