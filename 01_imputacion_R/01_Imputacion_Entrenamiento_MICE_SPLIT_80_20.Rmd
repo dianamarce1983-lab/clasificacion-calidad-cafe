@@ -1,0 +1,1128 @@
+---
+title: "Imputación múltiple con MICE únicamente en entrenamiento"
+subtitle: "Clasificación de la calidad del café arábica mediante variables no sensoriales"
+author: "David A. Cediel Páez · Diana M. Ferrucho Sánchez · Angie M. Pabón Céspedes"
+date: "`r format(Sys.Date(), '%d de %B de %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    number_sections: true
+    theme: flatly
+    highlight: tango
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.align = "center",
+  fig.width = 8,
+  fig.height = 5
+)
+
+set.seed(2026)
+```
+
+# Propósito y alcance
+
+Este documento implementa un flujo de imputación múltiple coherente con la
+evaluación predictiva:
+
+1. La base original se divide primero en **entrenamiento (80 %)** y
+   **prueba (20 %)** mediante una partición aleatoria estratificada por la
+   categoría de calidad.
+2. El procedimiento `mice` se ajusta **exclusivamente con el conjunto de
+   entrenamiento**.
+3. Se generan y conservan **cinco bases de entrenamiento imputadas**.
+4. Las cinco bases **no se promedian, no se someten a votación y no se
+   consolidan** en una única base.
+5. El conjunto de prueba se conserva **sin imputar**, tal como fue solicitado,
+   y no participa en ninguna ecuación de imputación.
+
+Cada una de las cinco bases de entrenamiento deberá utilizarse por separado
+para entrenar Random Forest, XGBoost u otro modelo. Posteriormente, las
+métricas obtenidas en las cinco ejecuciones podrán compararse y resumirse
+mediante la media, desviación estándar, mediana y rango intercuartílico.
+
+> **Advertencia metodológica.** Al conservar la prueba sin imputar, esta puede
+> contener predictores faltantes. Algunos algoritmos o implementaciones no
+> permiten predecir con `NA`. Este documento no elimina ni imputa esos casos;
+> solamente informa cuántos existen para que la decisión sobre la evaluación
+> de prueba se tome en una fase posterior.
+
+# Librerías
+
+```{r librerias}
+library(mice)      # Imputación múltiple por ecuaciones encadenadas
+library(readxl)    # Lectura del archivo Excel
+library(dplyr)     # Manipulación de datos
+library(tidyr)     # Reorganización de datos
+library(ggplot2)   # Gráficos
+library(VIM)       # Visualización de datos faltantes
+library(rsample)   # Partición estratificada entrenamiento/prueba
+library(purrr)     # Trabajo con la lista de bases imputadas
+```
+```{r instalacion_paquetes, eval=FALSE, include=FALSE}
+install.packages(
+  "writexl",
+  repos = "https://cran.r-project.org",
+  type = "binary"
+)
+```
+
+# Carga de la base y validaciones iniciales
+
+```{r carga}
+ruta <- "base_final_cafe.xlsx"  # Ajustar la ruta cuando sea necesario
+datos <- read_excel(ruta)
+
+variables_requeridas <- c(
+  "id_registro",
+  "pais_origen",
+  "altitud_metros",
+  "variedad",
+  "metodo_procesamiento",
+  "humedad",
+  "defectos_categoria_1",
+  "defectos_categoria_2",
+  "color",
+  "puntaje_total",
+  "categoria_calidad",
+  "categoria_calidad_nombre"
+)
+
+variables_ausentes <- setdiff(variables_requeridas, names(datos))
+
+if (length(variables_ausentes) > 0) {
+  stop(
+    "La base no contiene las siguientes variables requeridas: ",
+    paste(variables_ausentes, collapse = ", ")
+  )
+}
+
+if (anyNA(datos$id_registro)) {
+  stop("La variable id_registro contiene valores faltantes.")
+}
+
+if (dplyr::n_distinct(datos$id_registro) != nrow(datos)) {
+  stop("La variable id_registro no identifica de forma única cada registro.")
+}
+```
+
+# Preparación de los tipos de datos
+
+Las variables categóricas se convierten en factores. La respuesta
+`categoria_calidad` también se trata como factor para que la partición
+estratificada conserve, en lo posible, la proporción de las tres clases.
+
+```{r tipos}
+variables_categoricas <- c(
+  "pais_origen",
+  "variedad",
+  "metodo_procesamiento",
+  "color",
+  "categoria_calidad",
+  "categoria_calidad_nombre"
+)
+
+datos <- datos %>%
+  mutate(
+    across(all_of(variables_categoricas), as.factor)
+  )
+
+str(datos)
+```
+
+# Partición tradicional de entrenamiento y prueba
+
+Se utiliza una división **80/20**, realizada antes de cualquier imputación.
+La estratificación se realiza por `categoria_calidad` y las tres categorías se
+conservan como estratos independientes.
+
+En `rsample`, `initial_split()` utiliza `pool = 0.1` por defecto. Dado que una
+de las categorías de calidad representa menos del 10 % de la base, en este
+estudio se fija explícitamente `pool = 0` para impedir que esa categoría sea
+agrupada con otra durante la estratificación. Después del split se verifica,
+clase por clase, que el número de registros de entrenamiento sea exactamente
+`floor(n_clase * 0.80)` y que los restantes registros pertenezcan a prueba.
+
+La ejecución se detiene automáticamente si alguna categoría no cumple esta
+regla. La proporción puede cambiarse modificando `prop_entrenamiento`.
+
+```{r particion}
+set.seed(2026)
+
+prop_entrenamiento <- 0.80
+
+# ------------------------------------------------------------
+# CONTROL PREVIO DE LA VARIABLE DE ESTRATIFICACIÓN
+# ------------------------------------------------------------
+
+if (anyNA(datos$categoria_calidad)) {
+  stop(
+    "La variable categoria_calidad contiene valores faltantes. ",
+    "No es posible realizar una partición estratificada segura."
+  )
+}
+
+conteo_total_clases <- datos %>%
+  count(categoria_calidad, name = "n_total") %>%
+  arrange(categoria_calidad)
+
+if (nrow(conteo_total_clases) < 2) {
+  stop(
+    "La variable categoria_calidad debe contener al menos dos clases."
+  )
+}
+
+# ------------------------------------------------------------
+# PARTICIÓN ESTRATIFICADA 80/20
+# ------------------------------------------------------------
+#
+# IMPORTANTE:
+# rsample::initial_split() usa pool = 0.1 por defecto.
+# Como una de las categorías representa menos del 10 % de la base,
+# el valor predeterminado puede agruparla y alterar la proporción
+# 80/20 de esa clase.
+#
+# Se fija pool = 0 de forma explícita para conservar las tres
+# categorías originales como estratos independientes.
+# ------------------------------------------------------------
+
+division <- initial_split(
+  datos,
+  prop   = prop_entrenamiento,
+  strata = categoria_calidad,
+  pool   = 0
+)
+
+entrenamiento_original <- training(division) %>%
+  droplevels()
+
+prueba_original <- testing(division)
+
+cat("Filas de la base completa:", nrow(datos), "\n")
+cat("Filas de entrenamiento:", nrow(entrenamiento_original), "\n")
+cat("Filas de prueba:", nrow(prueba_original), "\n")
+
+# ------------------------------------------------------------
+# VERIFICACIONES DE INTEGRIDAD DE LA PARTICIÓN
+# ------------------------------------------------------------
+
+# Ningún registro puede aparecer en ambos subconjuntos
+ids_compartidos <- intersect(
+  entrenamiento_original$id_registro,
+  prueba_original$id_registro
+)
+
+stopifnot(length(ids_compartidos) == 0)
+
+# La unión de entrenamiento y prueba debe recuperar toda la base
+stopifnot(
+  nrow(entrenamiento_original) + nrow(prueba_original) == nrow(datos)
+)
+
+# ------------------------------------------------------------
+# CONTROL ESTRICTO DEL 80/20 DENTRO DE CADA CLASE
+# ------------------------------------------------------------
+#
+# rsample toma floor(n_clase * prop) observaciones para entrenamiento
+# dentro de cada estrato. Por tanto, verificamos exactamente ese
+# resultado y detenemos la ejecución si alguna clase no cumple.
+# ------------------------------------------------------------
+
+conteo_train_clases <- entrenamiento_original %>%
+  count(categoria_calidad, name = "n_entrenamiento")
+
+conteo_test_clases <- prueba_original %>%
+  count(categoria_calidad, name = "n_prueba")
+
+control_particion_80_20 <- conteo_total_clases %>%
+  left_join(
+    conteo_train_clases,
+    by = "categoria_calidad"
+  ) %>%
+  left_join(
+    conteo_test_clases,
+    by = "categoria_calidad"
+  ) %>%
+  mutate(
+    n_entrenamiento = coalesce(n_entrenamiento, 0L),
+    n_prueba = coalesce(n_prueba, 0L),
+    n_entrenamiento_esperado = floor(n_total * prop_entrenamiento),
+    n_prueba_esperado = n_total - n_entrenamiento_esperado,
+    proporcion_entrenamiento = n_entrenamiento / n_total,
+    proporcion_prueba = n_prueba / n_total,
+    cumple_conteo_80_20 =
+      n_entrenamiento == n_entrenamiento_esperado &
+      n_prueba == n_prueba_esperado
+  )
+
+print(control_particion_80_20)
+
+if (!all(control_particion_80_20$cumple_conteo_80_20)) {
+  stop(
+    paste(
+      "ERROR: la partición no conserva el 80/20 esperado dentro de",
+      "todas las clases. No se ejecutará MICE hasta corregir el split."
+    )
+  )
+}
+
+cat(
+  "\n✓ Partición estratificada verificada clase por clase.\n"
+)
+cat(
+  "✓ Cada clase conserva el número esperado de registros ",
+  "en entrenamiento y prueba.\n"
+)
+```
+
+## Distribución de la variable respuesta
+
+```{r distribucion_clases}
+distribucion_clases <- bind_rows(
+  entrenamiento_original %>%
+    count(categoria_calidad, name = "n") %>%
+    mutate(conjunto = "Entrenamiento"),
+  prueba_original %>%
+    count(categoria_calidad, name = "n") %>%
+    mutate(conjunto = "Prueba")
+) %>%
+  group_by(conjunto) %>%
+  mutate(porcentaje = round(100 * n / sum(n), 2)) %>%
+  ungroup() %>%
+  select(conjunto, categoria_calidad, n, porcentaje)
+
+distribucion_clases
+```
+
+# Diagnóstico de faltantes después de la partición
+
+El diagnóstico se presenta por separado. Solamente los faltantes de
+`entrenamiento_original` serán tratados con MICE.
+
+```{r resumen_faltantes}
+resumir_faltantes <- function(base, nombre_conjunto) {
+  base %>%
+    summarise(across(everything(), ~ sum(is.na(.x)))) %>%
+    pivot_longer(
+      cols      = everything(),
+      names_to  = "variable",
+      values_to = "faltantes"
+    ) %>%
+    mutate(
+      porcentaje = round(100 * faltantes / nrow(base), 2),
+      conjunto    = nombre_conjunto
+    ) %>%
+    arrange(desc(faltantes))
+}
+
+faltantes_entrenamiento <- resumir_faltantes(
+  entrenamiento_original,
+  "Entrenamiento"
+)
+
+faltantes_prueba <- resumir_faltantes(
+  prueba_original,
+  "Prueba sin imputar"
+)
+
+bind_rows(faltantes_entrenamiento, faltantes_prueba)
+```
+
+## Patrón de faltantes en entrenamiento
+
+```{r patron_entrenamiento, fig.height=5, fig.width=9}
+variables_a_imputar <- c(
+  "altitud_metros",
+  "humedad",
+  "variedad",
+  "metodo_procesamiento",
+  "color",
+  "pais_origen"
+)
+
+variables_a_imputar <- variables_a_imputar[
+  variables_a_imputar %in% names(entrenamiento_original)
+]
+
+aggr(
+  entrenamiento_original[, variables_a_imputar],
+  numbers  = TRUE,
+  sortVars = TRUE,
+  labels   = variables_a_imputar,
+  cex.axis = 0.7,
+  gap      = 3,
+  ylab     = c("Proporción de faltantes", "Patrón")
+)
+```
+
+# Configuración de MICE exclusivamente en entrenamiento
+
+## Principios de la configuración
+
+La imputación se configura únicamente con `entrenamiento_original`.
+
+Se excluyen completamente de las ecuaciones:
+
+- `id_registro`, porque es un identificador;
+- `puntaje_total`, porque no estará disponible al predecir la calidad de un
+  nuevo café;
+- `categoria_calidad` y `categoria_calidad_nombre`, porque representan la
+  respuesta que se desea anticipar.
+
+Las variables numéricas se imputan con `pmm` y las categóricas con `cart`.
+Además, se utiliza una matriz de predictores manual y parsimoniosa, en lugar de
+permitir que todas las columnas predigan indiscriminadamente a todas las
+demás. Esto reduce problemas de colinealidad y niveles categóricos escasos.
+
+```{r configuracion_mice}
+# Inicialización sin ejecutar imputaciones
+inicio <- mice(
+  entrenamiento_original,
+  maxit     = 0,
+  printFlag = FALSE
+)
+
+# ------------------------------------------------------------
+# Vector de métodos
+# ------------------------------------------------------------
+metodo <- inicio$method
+metodo[] <- ""
+
+metodos_propuestos <- c(
+  altitud_metros        = "pmm",
+  humedad               = "pmm",
+  variedad              = "cart",
+  metodo_procesamiento  = "cart",
+  color                 = "cart",
+  pais_origen           = "cart"
+)
+
+for (variable in names(metodos_propuestos)) {
+  if (
+    variable %in% names(entrenamiento_original) &&
+    anyNA(entrenamiento_original[[variable]])
+  ) {
+    metodo[variable] <- metodos_propuestos[[variable]]
+  }
+}
+
+# ------------------------------------------------------------
+# Matriz manual de predictores
+# ------------------------------------------------------------
+predictores <- inicio$predictorMatrix
+predictores[,] <- 0
+
+asignar_predictores <- function(variable_objetivo, candidatos) {
+  if (!variable_objetivo %in% rownames(predictores)) {
+    return(invisible(NULL))
+  }
+
+  candidatos_validos <- intersect(candidatos, colnames(predictores))
+  candidatos_validos <- setdiff(candidatos_validos, variable_objetivo)
+
+  predictores[variable_objetivo, candidatos_validos] <<- 1
+}
+
+# Altitud: contexto geográfico, productivo y físico
+asignar_predictores(
+  "altitud_metros",
+  c(
+    "pais_origen",
+    "metodo_procesamiento",
+    "humedad",
+    "defectos_categoria_1",
+    "defectos_categoria_2",
+    "color"
+  )
+)
+
+# Humedad: variables físicas y de procesamiento
+asignar_predictores(
+  "humedad",
+  c(
+    "altitud_metros",
+    "metodo_procesamiento",
+    "defectos_categoria_1",
+    "defectos_categoria_2",
+    "color"
+  )
+)
+
+# Variedad: contexto geográfico y productivo
+asignar_predictores(
+  "variedad",
+  c(
+    "pais_origen",
+    "altitud_metros",
+    "metodo_procesamiento"
+  )
+)
+
+# Método de procesamiento: contexto geográfico, productivo y físico
+asignar_predictores(
+  "metodo_procesamiento",
+  c(
+    "pais_origen",
+    "altitud_metros",
+    "variedad",
+    "humedad",
+    "color"
+  )
+)
+
+# Color: variables físicas y de procesamiento
+asignar_predictores(
+  "color",
+  c(
+    "humedad",
+    "metodo_procesamiento",
+    "defectos_categoria_1",
+    "defectos_categoria_2"
+  )
+)
+
+# País: solo se imputa si tiene faltantes
+asignar_predictores(
+  "pais_origen",
+  c(
+    "altitud_metros",
+    "variedad",
+    "metodo_procesamiento"
+  )
+)
+
+# Exclusión explícita de identificador y variables de resultado
+variables_excluidas <- c(
+  "id_registro",
+  "puntaje_total",
+  "categoria_calidad",
+  "categoria_calidad_nombre"
+)
+
+variables_excluidas <- intersect(
+  variables_excluidas,
+  colnames(predictores)
+)
+
+predictores[, variables_excluidas] <- 0
+predictores[variables_excluidas, ] <- 0
+metodo[variables_excluidas] <- ""
+
+# Una variable nunca puede predecirse a sí misma
+diag(predictores) <- 0
+
+# Revisiones
+metodo
+predictores[rowSums(predictores) > 0, colSums(predictores) > 0, drop = FALSE]
+```
+
+# Ejecución de las cinco imputaciones
+
+```{r ejecucion_mice}
+set.seed(2026)
+
+imp_entrenamiento <- mice(
+  entrenamiento_original,
+  method          = metodo,
+  predictorMatrix = predictores,
+  m               = 5,
+  maxit           = 20,
+  seed            = 2026,
+  printFlag       = FALSE
+)
+
+imp_entrenamiento
+```
+
+# Revisión de eventos registrados por MICE
+
+Los eventos registrados no equivalen automáticamente a datos mal imputados.
+Indican ajustes internos, como la exclusión temporal de predictores constantes
+o colineales. Esta sección permite verificar si todavía aparecen y en qué
+variables se concentran.
+
+```{r eventos_mice}
+if (is.null(imp_entrenamiento$loggedEvents)) {
+
+  cat("MICE no registró eventos durante la imputación.\n")
+
+} else {
+
+  cat(
+    "Número de filas en el registro de eventos:",
+    nrow(imp_entrenamiento$loggedEvents),
+    "\n"
+  )
+
+  print(head(imp_entrenamiento$loggedEvents, 20))
+
+  eventos_por_variable <- imp_entrenamiento$loggedEvents %>%
+    count(dep, meth, sort = TRUE)
+
+  eventos_por_predictor <- imp_entrenamiento$loggedEvents %>%
+    separate_rows(out, sep = ",\\s*") %>%
+    filter(!is.na(out), out != "") %>%
+    count(out, sort = TRUE)
+
+  eventos_por_variable
+  eventos_por_predictor
+}
+```
+
+# Diagnósticos de las imputaciones
+
+## Convergencia de las cadenas
+
+```{r convergencia, fig.height=6}
+plot(imp_entrenamiento)
+```
+
+## Distribuciones numéricas
+
+```{r densidad_numericas}
+variables_numericas_imputadas <- c("altitud_metros", "humedad")
+variables_numericas_imputadas <- variables_numericas_imputadas[
+  metodo[variables_numericas_imputadas] != ""
+]
+
+if (length(variables_numericas_imputadas) > 0) {
+  formula_densidad <- as.formula(
+    paste("~", paste(variables_numericas_imputadas, collapse = " + "))
+  )
+
+  print(densityplot(imp_entrenamiento, formula_densidad))
+}
+```
+
+```{r stripplot_numericas, fig.height=4}
+graficar_imputaciones <- function(imp, variable) {
+
+  # Valores originalmente observados
+  valores_originales <- imp$data[[variable]]
+
+  datos_observados <- tibble(
+    valor = valores_originales[!is.na(valores_originales)],
+    imputacion = "Observados",
+    origen = "Observado"
+  )
+
+  # Valores imputados en cada una de las cinco bases
+  datos_imputados <- imp$imp[[variable]] %>%
+    as.data.frame() %>%
+    mutate(fila = row_number()) %>%
+    pivot_longer(
+      cols = -fila,
+      names_to = "numero_imputacion",
+      values_to = "valor"
+    ) %>%
+    mutate(
+      imputacion = paste0("Imputación ", numero_imputacion),
+      origen = "Imputado"
+    ) %>%
+    select(valor, imputacion, origen)
+
+  niveles_imputacion <- c(
+    "Observados",
+    paste0("Imputación ", seq_len(imp$m))
+  )
+
+  datos_grafico <- bind_rows(
+    datos_observados,
+    datos_imputados
+  ) %>%
+    mutate(
+      imputacion = factor(
+        imputacion,
+        levels = niveles_imputacion
+      )
+    )
+
+  ggplot(
+    datos_grafico,
+    aes(
+      x = imputacion,
+      y = valor,
+      shape = origen
+    )
+  ) +
+    geom_jitter(
+      width = 0.15,
+      height = 0,
+      alpha = 0.55,
+      size = 1.5
+    ) +
+    labs(
+      title = paste(
+        "Valores observados e imputados:",
+        variable
+      ),
+      x = NULL,
+      y = variable,
+      shape = "Origen"
+    ) +
+    theme_minimal() +
+    theme(
+      axis.text.x = element_text(
+        angle = 30,
+        hjust = 1
+      )
+    )
+}
+
+print(
+  graficar_imputaciones(
+    imp_entrenamiento,
+    "altitud_metros"
+  )
+)
+
+print(
+  graficar_imputaciones(
+    imp_entrenamiento,
+    "humedad"
+  )
+)
+```
+
+# Extracción de las cinco bases de entrenamiento
+
+`complete(..., action = "all")` devuelve una lista con las cinco versiones
+completas del conjunto de entrenamiento. No se aplica ninguna combinación
+entre ellas.
+
+```{r extraer_bases}
+bases_entrenamiento <- complete(
+  imp_entrenamiento,
+  action = "all"
+)
+
+names(bases_entrenamiento) <- paste0(
+  "entrenamiento_imp_",
+  seq_along(bases_entrenamiento)
+)
+
+# Confirmar el número de bases y sus dimensiones
+tibble(
+  base = names(bases_entrenamiento),
+  filas = map_int(bases_entrenamiento, nrow),
+  columnas = map_int(bases_entrenamiento, ncol)
+)
+```
+
+# Validación de las cinco bases
+
+Las cinco bases deben:
+
+- contener exactamente los mismos registros de entrenamiento;
+- conservar los valores originales de la respuesta;
+- no presentar faltantes en las variables que fueron imputadas;
+- diferir únicamente en los valores generados para las posiciones originalmente
+  faltantes.
+
+```{r validar_bases}
+variables_realmente_imputadas <- names(metodo)[metodo != ""]
+
+validacion_bases <- imap_dfr(
+  bases_entrenamiento,
+  function(base, nombre_base) {
+
+    ids_iguales <- identical(
+      base$id_registro,
+      entrenamiento_original$id_registro
+    )
+
+    respuesta_igual <- identical(
+      as.character(base$categoria_calidad),
+      as.character(entrenamiento_original$categoria_calidad)
+    )
+
+    faltantes_restantes <- sum(
+      is.na(base[, variables_realmente_imputadas, drop = FALSE])
+    )
+
+    tibble(
+      base = nombre_base,
+      mismos_ids_y_orden = ids_iguales,
+      respuesta_sin_cambios = respuesta_igual,
+      faltantes_en_variables_imputadas = faltantes_restantes
+    )
+  }
+)
+
+validacion_bases
+
+stopifnot(all(validacion_bases$mismos_ids_y_orden))
+stopifnot(all(validacion_bases$respuesta_sin_cambios))
+stopifnot(
+  all(validacion_bases$faltantes_en_variables_imputadas == 0)
+)
+```
+
+## Comparación descriptiva de las variables numéricas
+
+```{r comparacion_numericas}
+# ------------------------------------------------------------
+# 1. Identificar columnas comunes en la base original
+#    y en las cinco bases imputadas
+# ------------------------------------------------------------
+
+todas_las_bases <- c(
+  list(entrenamiento_original),
+  bases_entrenamiento
+)
+
+columnas_comunes <- Reduce(
+  intersect,
+  lapply(todas_las_bases, names)
+)
+
+# Variables numéricas que se espera analizar
+variables_numericas_candidatas <- c(
+  "altitud_metros",
+  "humedad"
+)
+
+# Conservar únicamente las que realmente existen en todas las bases
+variables_numericas_imputadas <- intersect(
+  variables_numericas_candidatas,
+  columnas_comunes
+)
+
+# Conservar únicamente las que realmente fueron imputadas por MICE
+variables_numericas_imputadas <-
+  variables_numericas_imputadas[
+    !is.na(metodo[variables_numericas_imputadas]) &
+      metodo[variables_numericas_imputadas] != ""
+  ]
+
+cat(
+  "Variables numéricas que serán comparadas:",
+  paste(variables_numericas_imputadas, collapse = ", "),
+  "\n"
+)
+
+# ------------------------------------------------------------
+# 2. Función segura para obtener estadísticas descriptivas
+# ------------------------------------------------------------
+
+resumen_numerico <- function(base, nombre_base, variable) {
+
+  if (!variable %in% names(base)) {
+    stop(
+      paste0(
+        "La variable '", variable,
+        "' no existe en la base '", nombre_base, "'."
+      )
+    )
+  }
+
+  valores <- base[[variable]]
+
+  if (!is.numeric(valores)) {
+    valores <- as.numeric(as.character(valores))
+  }
+
+  tibble(
+    base = nombre_base,
+    variable = variable,
+    media = mean(valores, na.rm = TRUE),
+    desviacion = sd(valores, na.rm = TRUE),
+    mediana = median(valores, na.rm = TRUE),
+    minimo = min(valores, na.rm = TRUE),
+    maximo = max(valores, na.rm = TRUE)
+  )
+}
+
+# ------------------------------------------------------------
+# 3. Construir la comparación
+# ------------------------------------------------------------
+
+if (length(variables_numericas_imputadas) > 0) {
+
+  comparacion_numericas <- purrr::map_dfr(
+    variables_numericas_imputadas,
+    function(variable_actual) {
+
+      resumen_original <- resumen_numerico(
+        base = entrenamiento_original,
+        nombre_base = "entrenamiento_original_observado",
+        variable = variable_actual
+      )
+
+      resumen_imputaciones <- purrr::imap_dfr(
+        bases_entrenamiento,
+        function(base_actual, nombre_actual) {
+
+          resumen_numerico(
+            base = base_actual,
+            nombre_base = nombre_actual,
+            variable = variable_actual
+          )
+        }
+      )
+
+      bind_rows(
+        resumen_original,
+        resumen_imputaciones
+      )
+    }
+  )
+
+  comparacion_numericas
+
+} else {
+
+  warning(
+    paste(
+      "No se encontraron variables numéricas imputadas",
+      "presentes en todas las bases."
+    )
+  )
+}
+```
+
+# Conjunto de prueba sin imputar
+
+El conjunto de prueba se conserva exactamente como fue obtenido en la
+partición. No se pasa a `mice`, no se utiliza para estimar ecuaciones y no se
+completan sus faltantes.
+
+```{r prueba_sin_imputar}
+prueba_sin_imputar <- prueba_original
+
+faltantes_prueba_modelado <- prueba_sin_imputar %>%
+  summarise(
+    registros_totales = n(),
+    registros_completos_en_predictores = sum(
+      complete.cases(
+        select(
+          .,
+          pais_origen,
+          altitud_metros,
+          variedad,
+          metodo_procesamiento,
+          humedad,
+          defectos_categoria_1,
+          defectos_categoria_2,
+          color
+        )
+      )
+    )
+  ) %>%
+  mutate(
+    registros_con_algun_faltante =
+      registros_totales - registros_completos_en_predictores,
+    porcentaje_con_algun_faltante = round(
+      100 * registros_con_algun_faltante / registros_totales,
+      2
+    )
+  )
+
+faltantes_prueba_modelado
+```
+
+# Exportación
+
+Se generan:
+
+1. Un archivo Excel con seis hojas: cinco entrenamientos imputados y la prueba
+   sin imputar.
+2. Cinco archivos Excel independientes, uno por cada base de entrenamiento.
+3. Un archivo independiente con la prueba sin imputar.
+4. El objeto `mids`, para conservar toda la información del procedimiento.
+5. El objeto de partición, para reproducir exactamente los mismos registros de
+   entrenamiento y prueba.
+
+
+```{r exportacion}
+# ============================================================
+# EXPORTACIÓN AUDITABLE DEL NUEVO SPLIT 80/20
+# ============================================================
+
+if (!requireNamespace("openxlsx", quietly = TRUE)) {
+  stop(
+    paste(
+      "El paquete 'openxlsx' no está instalado.",
+      "Ejecute en la consola: install.packages('openxlsx')"
+    )
+  )
+}
+
+# Carpeta nueva para evitar mezclar resultados con la partición anterior
+directorio_salida <- "resultados_imputacion_entrenamiento_80_20"
+
+dir.create(
+  directorio_salida,
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+# ------------------------------------------------------------
+# 1. Libro con las cinco imputaciones y la prueba sin imputar
+# ------------------------------------------------------------
+
+hojas_excel <- c(
+  bases_entrenamiento,
+  list(
+    prueba_sin_imputar = prueba_original
+  )
+)
+
+ruta_libro_completo <- file.path(
+  directorio_salida,
+  "cinco_bases_entrenamiento_y_prueba_sin_imputar_80_20.xlsx"
+)
+
+openxlsx::write.xlsx(
+  x = hojas_excel,
+  file = ruta_libro_completo,
+  overwrite = TRUE
+)
+
+# ------------------------------------------------------------
+# 2. Cinco bases de entrenamiento por separado
+# ------------------------------------------------------------
+
+for (i in seq_along(bases_entrenamiento)) {
+
+  nombre_archivo <- paste0(
+    "entrenamiento_imp_",
+    i,
+    ".xlsx"
+  )
+
+  openxlsx::write.xlsx(
+    x = bases_entrenamiento[[i]],
+    file = file.path(
+      directorio_salida,
+      nombre_archivo
+    ),
+    overwrite = TRUE
+  )
+}
+
+# ------------------------------------------------------------
+# 3. Entrenamiento original y prueba original
+# ------------------------------------------------------------
+
+openxlsx::write.xlsx(
+  x = entrenamiento_original,
+  file = file.path(
+    directorio_salida,
+    "entrenamiento_original_sin_imputar.xlsx"
+  ),
+  overwrite = TRUE
+)
+
+openxlsx::write.xlsx(
+  x = prueba_original,
+  file = file.path(
+    directorio_salida,
+    "prueba_sin_imputar.xlsx"
+  ),
+  overwrite = TRUE
+)
+
+# ------------------------------------------------------------
+# 4. Guardar objetos reproducibles de R
+# ------------------------------------------------------------
+
+saveRDS(
+  imp_entrenamiento,
+  file = file.path(
+    directorio_salida,
+    "imp_entrenamiento_80_20.rds"
+  )
+)
+
+saveRDS(
+  division,
+  file = file.path(
+    directorio_salida,
+    "division_entrenamiento_prueba_80_20.rds"
+  )
+)
+
+# ------------------------------------------------------------
+# 5. Guardar controles de la partición e identificadores
+# ------------------------------------------------------------
+
+tabla_ids_particion <- bind_rows(
+  entrenamiento_original %>%
+    transmute(
+      id_registro,
+      conjunto = "Entrenamiento"
+    ),
+  prueba_original %>%
+    transmute(
+      id_registro,
+      conjunto = "Prueba"
+    )
+)
+
+openxlsx::write.xlsx(
+  x = list(
+    control_80_20_por_clase = control_particion_80_20,
+    distribucion_clases = distribucion_clases,
+    ids_particion = tabla_ids_particion
+  ),
+  file = file.path(
+    directorio_salida,
+    "control_particion_80_20.xlsx"
+  ),
+  overwrite = TRUE
+)
+
+cat(
+  "
+✓ Archivos exportados en:
+",
+  normalizePath(directorio_salida),
+  "
+"
+)
+
+cat(
+  "
+IMPORTANTE: utilice únicamente los archivos de esta carpeta ",
+  "para rehacer los modelos posteriores.
+"
+)
+```
+
+# Uso posterior de las cinco bases
+
+Las cinco bases no deben unirse ni consolidarse. El flujo posterior será:
+
+1. Entrenar Random Forest en cada una de las cinco bases.
+2. Entrenar XGBoost en cada una de las cinco bases.
+3. Mantener constantes la especificación, los hiperparámetros y el esquema de
+   validación para que la comparación sea justa.
+4. Obtener una métrica por modelo y por imputación.
+5. Comparar las cinco métricas de Random Forest con las cinco métricas de
+   XGBoost.
+6. Reportar, como mínimo, media, desviación estándar, mediana, rango
+   intercuartílico y los cinco valores individuales.
+
+Ejemplo de estructura esperada:
+
+```{r estructura_metricas, eval=FALSE}
+metricas <- tibble(
+  imputacion = rep(1:5, times = 2),
+  modelo = rep(c("Random Forest", "XGBoost"), each = 5),
+  f1_macro = NA_real_,
+  exactitud_balanceada = NA_real_
+)
+```
+
+# Información de la sesión
+
+```{r session_info}
+sessionInfo()
+```

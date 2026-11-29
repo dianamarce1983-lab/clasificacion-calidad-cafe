@@ -1,0 +1,2 @@
+﻿f1_macro,balanced_accuracy,accuracy,precision_macro,recall_no_especialidad,recall_especialidad_estandar,recall_especialidad_alta,log_loss,f1_macro_sd_entre_imputaciones
+0.45879666542756203,0.6008853777192079,0.5401658692185008,0.4632286868850005,0.6672085385878489,0.5089770063344805,0.6264705882352941,0.9249675070639425,0.008818021136195982

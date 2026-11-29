@@ -1,0 +1,1341 @@
+---
+title: "Imputación del conjunto de prueba a partir de las cinco imputaciones de entrenamiento"
+author: ""
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+---
+
+# Propósito
+
+Este documento completa el paso pendiente antes de la evaluación final de la regresión logística.
+
+El procedimiento parte de los archivos generados **después de corregir la
+partición estratificada 80/20**:
+
+1. `base_final_cafe.xlsx` (o una copia con nombre similar), que contiene la base completa antes de la partición.
+2. `prueba_sin_imputar.xlsx`, generada por el R Markdown de entrenamiento corregido.
+3. `entrenamiento_imp_1.xlsx` a `entrenamiento_imp_5.xlsx`, generadas por MICE a partir del nuevo conjunto de entrenamiento.
+4. La especificación del procedimiento de imputación utilizada para generar esas cinco bases.
+
+Este documento contiene un control obligatorio que verifica la asignación
+80/20 **dentro de cada clase**. Si se cargan por error los archivos de la
+partición anterior, la ejecución se detendrá antes de imputar la prueba.
+
+## Principio metodológico
+
+El conjunto de prueba **no se utiliza para estimar las ecuaciones de imputación**.
+
+El R Markdown de entrenamiento corregido guarda directamente el objeto `mids`
+obtenido con MICE en el archivo `imp_entrenamiento_80_20.rds`. Por esta razón,
+en este documento **no se reconstruye el objeto mediante `as.mids()`**. En su
+lugar, se carga directamente el objeto original, conservando su configuración,
+sus cinco cadenas de imputación, la matriz de predictores, los métodos,
+las 20 iteraciones ya realizadas y el estado del generador aleatorio.
+
+A continuación se utiliza `mice.mids(..., newdata = ...)` para generar las cinco
+versiones imputadas del conjunto de prueba. Las observaciones de prueba se
+incorporan como `newdata` y se excluyen de la estimación de los modelos de
+imputación.
+
+Se mantienen **cinco iteraciones adicionales** para la imputación de prueba.
+Estas cinco iteraciones no sustituyen las 20 iteraciones realizadas en
+entrenamiento: continúan las cadenas ya construidas en el objeto `mids`.
+
+# 1. Librerías
+
+```{r librerias, message=FALSE, warning=FALSE}
+paquetes <- c(
+  "mice",
+  "readxl",
+  "openxlsx",
+  "dplyr",
+  "tidyr",
+  "purrr",
+  "tibble"
+)
+
+faltantes <- paquetes[
+  !vapply(
+    paquetes,
+    requireNamespace,
+    quietly = TRUE,
+    FUN.VALUE = logical(1)
+  )
+]
+
+if (length(faltantes) > 0) {
+  stop(
+    paste0(
+      "Faltan los siguientes paquetes: ",
+      paste(faltantes, collapse = ", "),
+      ". Instálelos antes de continuar."
+    )
+  )
+}
+
+library(mice)
+library(readxl)
+library(openxlsx)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(tibble)
+
+set.seed(2026)
+```
+
+# 2. Localización automática de los archivos
+
+Este bloque busca los archivos en el directorio de trabajo actual.
+
+```{r localizar_archivos}
+buscar_archivo <- function(candidatos) {
+
+  existente <- candidatos[file.exists(candidatos)]
+
+  if (length(existente) == 0) {
+    return(NA_character_)
+  }
+
+  existente[[1]]
+}
+
+ruta_base_completa <- buscar_archivo(
+  c(
+    "base_final_cafe.xlsx",
+    "base_final_cafe(2).xlsx",
+    file.path(
+      "resultados_imputacion_entrenamiento_80_20",
+      "base_final_cafe.xlsx"
+    )
+  )
+)
+
+ruta_prueba <- buscar_archivo(
+  c(
+    file.path(
+      "resultados_imputacion_entrenamiento_80_20",
+      "prueba_sin_imputar.xlsx"
+    ),
+    "prueba_sin_imputar.xlsx",
+    "prueba.xlsx"
+  )
+)
+
+ruta_mids <- buscar_archivo(
+  c(
+    file.path(
+      "resultados_imputacion_entrenamiento_80_20",
+      "imp_entrenamiento_80_20.rds"
+    ),
+    "imp_entrenamiento_80_20.rds"
+  )
+)
+
+rutas_entrenamiento <- vapply(
+  1:5,
+  function(i) {
+
+    nombre <- paste0(
+      "entrenamiento_imp_",
+      i,
+      ".xlsx"
+    )
+
+    ruta <- buscar_archivo(
+      c(
+        file.path(
+          "resultados_imputacion_entrenamiento_80_20",
+          nombre
+        ),
+        nombre
+      )
+    )
+
+    ruta
+  },
+  FUN.VALUE = character(1)
+)
+
+if (is.na(ruta_base_completa)) {
+  stop(
+    "No se encontró la base completa. ",
+    "Coloque base_final_cafe.xlsx en el directorio de trabajo."
+  )
+}
+
+if (is.na(ruta_prueba)) {
+  stop(
+    "No se encontró prueba_sin_imputar.xlsx."
+  )
+}
+
+if (is.na(ruta_mids)) {
+  stop(
+    paste(
+      "No se encontró imp_entrenamiento_80_20.rds.",
+      "Ejecute primero el R Markdown de entrenamiento corregido."
+    )
+  )
+}
+
+if (anyNA(rutas_entrenamiento) || !all(file.exists(rutas_entrenamiento))) {
+  stop(
+    paste(
+      "No se localizaron las cinco bases nuevas",
+      "entrenamiento_imp_1.xlsx ... entrenamiento_imp_5.xlsx.",
+      "Ejecute primero el R Markdown de entrenamiento corregido."
+    )
+  )
+}
+
+cat("Base completa:", ruta_base_completa, "\n")
+cat("Prueba:", ruta_prueba, "\n")
+cat("Objeto mids:", ruta_mids, "\n")
+cat("Entrenamientos:", paste(rutas_entrenamiento, collapse = ", "), "\n")
+```
+
+# 3. Carga de las bases
+
+```{r cargar_bases}
+datos_completos <- read_excel(
+  ruta_base_completa
+)
+
+prueba_original <- read_excel(
+  ruta_prueba
+)
+
+bases_entrenamiento <- lapply(
+  rutas_entrenamiento,
+  read_excel
+)
+
+names(bases_entrenamiento) <- paste0(
+  "entrenamiento_imp_",
+  1:5
+)
+
+cat("Base completa:", nrow(datos_completos), "filas\n")
+cat("Prueba:", nrow(prueba_original), "filas\n")
+cat("Entrenamiento:", nrow(bases_entrenamiento[[1]]), "filas\n")
+```
+
+# 4. Variables y tipos
+
+```{r variables}
+variables_requeridas <- c(
+  "id_registro",
+  "pais_origen",
+  "altitud_metros",
+  "variedad",
+  "metodo_procesamiento",
+  "humedad",
+  "defectos_categoria_1",
+  "defectos_categoria_2",
+  "color",
+  "puntaje_total",
+  "categoria_calidad",
+  "categoria_calidad_nombre"
+)
+
+variables_categoricas <- c(
+  "pais_origen",
+  "variedad",
+  "metodo_procesamiento",
+  "color",
+  "categoria_calidad",
+  "categoria_calidad_nombre"
+)
+
+faltantes_columnas <- setdiff(
+  variables_requeridas,
+  names(datos_completos)
+)
+
+if (length(faltantes_columnas) > 0) {
+  stop(
+    "La base completa no contiene: ",
+    paste(faltantes_columnas, collapse = ", ")
+  )
+}
+
+for (nombre in names(bases_entrenamiento)) {
+
+  faltan <- setdiff(
+    variables_requeridas,
+    names(bases_entrenamiento[[nombre]])
+  )
+
+  if (length(faltan) > 0) {
+    stop(
+      nombre,
+      " no contiene: ",
+      paste(faltan, collapse = ", ")
+    )
+  }
+}
+
+faltan_prueba <- setdiff(
+  variables_requeridas,
+  names(prueba_original)
+)
+
+if (length(faltan_prueba) > 0) {
+  stop(
+    "La prueba no contiene: ",
+    paste(faltan_prueba, collapse = ", ")
+  )
+}
+```
+
+# 5. Reconstrucción exacta de entrenamiento y prueba mediante identificadores
+
+No se vuelve a realizar una partición aleatoria.
+
+Se utilizan los identificadores ya presentes en los archivos que originaron todo el flujo posterior. De esta manera se evita que diferencias entre versiones de `rsample` o del generador aleatorio produzcan una partición distinta.
+
+```{r reconstruir_particion}
+ids_train <- bases_entrenamiento[[1]]$id_registro
+ids_test  <- prueba_original$id_registro
+
+if (anyDuplicated(ids_train) > 0) {
+  stop("Existen id_registro duplicados en entrenamiento.")
+}
+
+if (anyDuplicated(ids_test) > 0) {
+  stop("Existen id_registro duplicados en prueba.")
+}
+
+if (length(intersect(ids_train, ids_test)) > 0) {
+  stop("Existe solapamiento entre entrenamiento y prueba.")
+}
+
+if (
+  length(union(ids_train, ids_test)) != nrow(datos_completos)
+) {
+  stop(
+    "La unión de los identificadores de entrenamiento y prueba ",
+    "no coincide con la base completa."
+  )
+}
+
+indice_train <- match(
+  ids_train,
+  datos_completos$id_registro
+)
+
+indice_test <- match(
+  ids_test,
+  datos_completos$id_registro
+)
+
+if (anyNA(indice_train) || anyNA(indice_test)) {
+  stop(
+    "No fue posible localizar todos los identificadores ",
+    "en la base completa."
+  )
+}
+
+entrenamiento_original <- datos_completos[
+  indice_train,
+  ,
+  drop = FALSE
+]
+
+prueba_desde_base <- datos_completos[
+  indice_test,
+  ,
+  drop = FALSE
+]
+
+stopifnot(
+  identical(
+    as.character(entrenamiento_original$id_registro),
+    as.character(ids_train)
+  )
+)
+
+stopifnot(
+  identical(
+    as.character(prueba_desde_base$id_registro),
+    as.character(ids_test)
+  )
+)
+
+cat("Entrenamiento reconstruido:", nrow(entrenamiento_original), "\n")
+cat("Prueba reconstruida:", nrow(prueba_desde_base), "\n")
+```
+
+# 5.1. Control obligatorio de la partición estratificada 80/20
+
+Antes de continuar, se verifica que los archivos cargados correspondan al
+**nuevo split corregido**. Para cada categoría, el número de observaciones de
+entrenamiento debe ser `floor(n_clase * 0.80)` y el resto debe pertenecer a
+prueba.
+
+Si esta condición no se cumple, el documento se detiene para impedir que se
+impute accidentalmente el conjunto de prueba de la partición anterior.
+
+```{r verificar_split_80_20}
+PROP_ENTRENAMIENTO <- 0.80
+
+if (anyNA(datos_completos$categoria_calidad)) {
+  stop(
+    "La base completa contiene valores faltantes en categoria_calidad."
+  )
+}
+
+control_split_80_20 <- datos_completos %>%
+  count(categoria_calidad, name = "n_total") %>%
+  left_join(
+    entrenamiento_original %>%
+      count(categoria_calidad, name = "n_entrenamiento"),
+    by = "categoria_calidad"
+  ) %>%
+  left_join(
+    prueba_desde_base %>%
+      count(categoria_calidad, name = "n_prueba"),
+    by = "categoria_calidad"
+  ) %>%
+  mutate(
+    n_entrenamiento = coalesce(n_entrenamiento, 0L),
+    n_prueba = coalesce(n_prueba, 0L),
+    n_entrenamiento_esperado = floor(
+      n_total * PROP_ENTRENAMIENTO
+    ),
+    n_prueba_esperado =
+      n_total - n_entrenamiento_esperado,
+    proporcion_entrenamiento =
+      n_entrenamiento / n_total,
+    proporcion_prueba =
+      n_prueba / n_total,
+    cumple =
+      n_entrenamiento == n_entrenamiento_esperado &
+      n_prueba == n_prueba_esperado
+  ) %>%
+  arrange(categoria_calidad)
+
+print(control_split_80_20)
+
+if (!all(control_split_80_20$cumple)) {
+  stop(
+    paste(
+      "ERROR: los archivos cargados NO corresponden al split",
+      "estratificado 80/20 corregido. No se imputará la prueba.",
+      "Reejecute primero la imputación de entrenamiento."
+    )
+  )
+}
+
+cat(
+  "\n✓ Se verificó el 80/20 esperado dentro de todas las clases.\n"
+)
+```
+
+# 6. Verificación de que la prueba guardada corresponde exactamente a la partición
+
+```{r verificar_prueba}
+comparar_vectores <- function(x, y) {
+
+  if (is.numeric(x) || is.numeric(y)) {
+
+    iguales <- (
+      (is.na(x) & is.na(y)) |
+      (!is.na(x) & !is.na(y) & abs(as.numeric(x) - as.numeric(y)) < 1e-10)
+    )
+
+  } else {
+
+    iguales <- (
+      (is.na(x) & is.na(y)) |
+      (!is.na(x) & !is.na(y) & as.character(x) == as.character(y))
+    )
+  }
+
+  all(iguales)
+}
+
+verificacion_prueba <- tibble(
+  variable = variables_requeridas,
+  coincide = vapply(
+    variables_requeridas,
+    function(v) {
+      comparar_vectores(
+        prueba_original[[v]],
+        prueba_desde_base[[v]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+)
+
+print(verificacion_prueba)
+
+if (!all(verificacion_prueba$coincide)) {
+  stop(
+    "prueba_sin_imputar.xlsx no coincide exactamente ",
+    "con la base completa para los identificadores reservados."
+  )
+}
+
+cat(
+  "\n✓ La prueba guardada corresponde exactamente ",
+  "a la partición original.\n"
+)
+```
+
+# 7. Verificación de los valores observados del entrenamiento
+
+Las cinco bases imputadas deben modificar únicamente celdas que eran faltantes en el entrenamiento original.
+
+```{r verificar_entrenamientos}
+verificar_observados <- function(original, imputada) {
+
+  resultados <- lapply(
+    variables_requeridas,
+    function(v) {
+
+      observado <- !is.na(
+        original[[v]]
+      )
+
+      if (is.numeric(original[[v]])) {
+
+        ok <- (
+          abs(
+            as.numeric(original[[v]][observado]) -
+            as.numeric(imputada[[v]][observado])
+          ) < 1e-10
+        )
+
+      } else {
+
+        ok <- (
+          as.character(original[[v]][observado]) ==
+          as.character(imputada[[v]][observado])
+        )
+      }
+
+      tibble(
+        variable = v,
+        n_observados = sum(observado),
+        discrepancias = sum(!ok, na.rm = TRUE)
+      )
+    }
+  )
+
+  bind_rows(resultados)
+}
+
+control_entrenamientos <- map_dfr(
+  seq_along(bases_entrenamiento),
+  function(i) {
+
+    verificar_observados(
+      entrenamiento_original,
+      bases_entrenamiento[[i]]
+    ) %>%
+      mutate(
+        imputacion = i,
+        .before = 1
+      )
+  }
+)
+
+print(
+  control_entrenamientos %>%
+    filter(discrepancias > 0)
+)
+
+if (
+  any(
+    control_entrenamientos$discrepancias > 0
+  )
+) {
+  stop(
+    "Alguna base imputada modificó valores originalmente observados."
+  )
+}
+
+cat(
+  "✓ Las cinco bases imputadas conservan todos los valores observados.\n"
+)
+```
+
+# 8. Armonización de niveles de factores
+
+El entrenamiento original perdió algunos niveles al aplicar `droplevels()` en la primera sesión. La prueba contiene países que no están observados entre las filas de entrenamiento.
+
+Para que estos valores no sean considerados niveles estructuralmente desconocidos, se utilizan como referencia los niveles existentes en la **base completa anterior a la partición**.
+
+Esto no incorpora los registros de prueba a la estimación de los modelos de imputación: únicamente armoniza la estructura de los factores.
+
+```{r niveles_factores}
+niveles_completos <- lapply(
+  variables_categoricas,
+  function(v) {
+    sort(
+      unique(
+        as.character(
+          datos_completos[[v]][
+            !is.na(datos_completos[[v]])
+          ]
+        )
+      )
+    )
+  }
+)
+
+names(niveles_completos) <- variables_categoricas
+
+aplicar_niveles <- function(df) {
+
+  for (v in variables_categoricas) {
+
+    df[[v]] <- factor(
+      as.character(df[[v]]),
+      levels = niveles_completos[[v]]
+    )
+  }
+
+  df
+}
+
+datos_completos <- aplicar_niveles(
+  datos_completos
+)
+
+entrenamiento_original <- aplicar_niveles(
+  entrenamiento_original
+)
+
+prueba_original <- aplicar_niveles(
+  prueba_original
+)
+
+bases_entrenamiento <- lapply(
+  bases_entrenamiento,
+  aplicar_niveles
+)
+
+niveles_solo_prueba <- map_dfr(
+  variables_categoricas,
+  function(v) {
+
+    train_obs <- unique(
+      as.character(
+        entrenamiento_original[[v]][
+          !is.na(entrenamiento_original[[v]])
+        ]
+      )
+    )
+
+    test_obs <- unique(
+      as.character(
+        prueba_original[[v]][
+          !is.na(prueba_original[[v]])
+        ]
+      )
+    )
+
+    exclusivos <- setdiff(
+      test_obs,
+      train_obs
+    )
+
+    tibble(
+      variable = v,
+      niveles_solo_prueba = paste(
+        exclusivos,
+        collapse = ", "
+      ),
+      n_niveles_solo_prueba = length(exclusivos)
+    )
+  }
+)
+
+niveles_solo_prueba
+```
+
+# 9. Patrón de faltantes en entrenamiento y prueba
+
+```{r faltantes}
+variables_modelado <- c(
+  "pais_origen",
+  "altitud_metros",
+  "variedad",
+  "metodo_procesamiento",
+  "humedad",
+  "defectos_categoria_1",
+  "defectos_categoria_2",
+  "color"
+)
+
+resumen_faltantes <- tibble(
+  variable = variables_modelado,
+  faltantes_entrenamiento = vapply(
+    variables_modelado,
+    function(v) sum(is.na(entrenamiento_original[[v]])),
+    FUN.VALUE = integer(1)
+  ),
+  faltantes_prueba = vapply(
+    variables_modelado,
+    function(v) sum(is.na(prueba_original[[v]])),
+    FUN.VALUE = integer(1)
+  )
+)
+
+resumen_faltantes
+```
+
+# 10. Carga directa del objeto `mids` original
+
+El objeto `mids` generado en el R Markdown de entrenamiento se carga
+directamente desde `imp_entrenamiento_80_20.rds`.
+
+Esta estrategia evita reconstrucciones innecesarias y conserva la configuración
+real utilizada durante la imputación del entrenamiento.
+
+```{r cargar_mids_original}
+imp_entrenamiento <- readRDS(
+  ruta_mids
+)
+
+if (!inherits(imp_entrenamiento, "mids")) {
+  stop(
+    "El archivo imp_entrenamiento_80_20.rds no contiene un objeto mids válido."
+  )
+}
+
+if (imp_entrenamiento$m != 5) {
+  stop(
+    "El objeto mids no contiene exactamente cinco imputaciones."
+  )
+}
+
+if (imp_entrenamiento$iteration != 20) {
+  stop(
+    paste(
+      "El objeto mids no registra 20 iteraciones de entrenamiento.",
+      "Revise que corresponda al archivo generado por el R Markdown corregido."
+    )
+  )
+}
+
+cat("✓ Objeto mids cargado correctamente.\n")
+cat("Número de imputaciones:", imp_entrenamiento$m, "\n")
+cat("Iteraciones ya realizadas:", imp_entrenamiento$iteration, "\n")
+cat("Semilla registrada:", imp_entrenamiento$seed, "\n")
+```
+
+# 11. Verificación del objeto `mids` frente a las cinco bases exportadas
+
+Aunque el objeto `mids` se carga directamente, se verifica que sus cinco
+versiones completas correspondan a las cinco bases de entrenamiento exportadas.
+Esta comprobación garantiza que el RDS y los archivos Excel pertenecen a la
+misma ejecución.
+
+```{r verificar_mids_original}
+comparar_bases_completas <- function(
+  reconstruida,
+  referencia
+) {
+
+  resultados <- vapply(
+    variables_requeridas,
+    function(v) {
+
+      comparar_vectores(
+        reconstruida[[v]],
+        referencia[[v]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+
+  all(resultados)
+}
+
+verificacion_datos_mids <- tibble(
+  variable = variables_requeridas,
+  coincide = vapply(
+    variables_requeridas,
+    function(v) {
+      comparar_vectores(
+        imp_entrenamiento$data[[v]],
+        entrenamiento_original[[v]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+)
+
+print(verificacion_datos_mids)
+
+if (!all(verificacion_datos_mids$coincide)) {
+  stop(
+    paste(
+      "La base original almacenada en el objeto mids no coincide",
+      "con el entrenamiento reconstruido mediante id_registro."
+    )
+  )
+}
+
+verificacion_mids <- tibble(
+  imputacion = 1:5,
+  coincide = vapply(
+    1:5,
+    function(i) {
+
+      base_mids <- complete(
+        imp_entrenamiento,
+        action = i
+      )
+
+      comparar_bases_completas(
+        base_mids,
+        bases_entrenamiento[[i]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+)
+
+print(verificacion_mids)
+
+if (!all(verificacion_mids$coincide)) {
+  stop(
+    paste(
+      "El objeto mids no reproduce exactamente las cinco bases",
+      "de entrenamiento exportadas. No se continuará."
+    )
+  )
+}
+
+cat(
+  "✓ El objeto mids reproduce exactamente las cinco bases de entrenamiento.\n"
+)
+```
+
+# 12. Preparación estructural del objeto `mids` para `newdata`
+
+El objeto `mids` original conserva la configuración aprendida únicamente con
+entrenamiento. Antes de incorporar la prueba, se crea una copia destinada
+exclusivamente a `mice.mids()`.
+
+En esta copia se armonizan únicamente los **niveles estructurales** de las
+variables categóricas con los niveles ya identificados en la base completa.
+Esta operación no modifica valores observados, no cambia la matriz de
+predictores y no utiliza las frecuencias ni la variable objetivo de prueba para
+estimar los modelos de imputación.
+
+```{r preparar_mids_para_prueba}
+imp_para_prueba <- imp_entrenamiento
+
+for (v in variables_categoricas) {
+
+  niveles_objetivo <- niveles_completos[[v]]
+
+  era_ordenado <- is.ordered(
+    imp_para_prueba$data[[v]]
+  )
+
+  imp_para_prueba$data[[v]] <- factor(
+    as.character(
+      imp_para_prueba$data[[v]]
+    ),
+    levels = niveles_objetivo,
+    ordered = era_ordenado
+  )
+
+  if (
+    v %in% names(imp_para_prueba$imp) &&
+    ncol(imp_para_prueba$imp[[v]]) > 0
+  ) {
+
+    for (
+      j in seq_len(
+        ncol(
+          imp_para_prueba$imp[[v]]
+        )
+      )
+    ) {
+
+      imp_para_prueba$imp[[v]][[j]] <- factor(
+        as.character(
+          imp_para_prueba$imp[[v]][[j]]
+        ),
+        levels = niveles_objetivo,
+        ordered = era_ordenado
+      )
+    }
+  }
+}
+
+verificacion_post_niveles <- tibble(
+  imputacion = 1:5,
+  coincide = vapply(
+    1:5,
+    function(i) {
+
+      base_mids <- complete(
+        imp_para_prueba,
+        action = i
+      )
+
+      comparar_bases_completas(
+        base_mids,
+        bases_entrenamiento[[i]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+)
+
+print(verificacion_post_niveles)
+
+if (!all(verificacion_post_niveles$coincide)) {
+  stop(
+    paste(
+      "La armonización estructural alteró alguna de las cinco",
+      "bases de entrenamiento. No se continuará."
+    )
+  )
+}
+
+cat(
+  "✓ La armonización de niveles no modificó los valores imputados de entrenamiento.\n"
+)
+```
+
+# 13. Verificación de compatibilidad estructural de la prueba
+
+```{r compatibilidad_prueba}
+prueba_para_imputar <- prueba_original
+
+for (v in variables_categoricas) {
+
+  niveles_test <- levels(
+    prueba_para_imputar[[v]]
+  )
+
+  niveles_train <- levels(
+    imp_para_prueba$data[[v]]
+  )
+
+  nuevos <- setdiff(
+    niveles_test,
+    niveles_train
+  )
+
+  if (length(nuevos) > 0) {
+
+    stop(
+      "La variable ",
+      v,
+      " contiene niveles estructuralmente nuevos: ",
+      paste(nuevos, collapse = ", ")
+    )
+  }
+}
+
+cat(
+  "✓ La prueba es estructuralmente compatible con el objeto mids.\n"
+)
+```
+
+# 14. Imputación del conjunto de prueba mediante `mice.mids`
+
+El entrenamiento ya fue imputado mediante **20 iteraciones**. En esta etapa se
+mantiene `MAXIT_PRUEBA = 5`, que corresponde a **cinco iteraciones adicionales**
+de las cadenas almacenadas en el objeto `mids`.
+
+Por tanto, no se están comparando “20 iteraciones de entrenamiento” contra
+“5 iteraciones de prueba” como procedimientos independientes. `mice.mids()`
+continúa el proceso desde el estado guardado en el objeto de entrenamiento.
+
+Las filas de prueba se incorporan como `newdata`: son imputadas, pero quedan
+excluidas de la estimación de las ecuaciones de imputación.
+
+```{r imputar_prueba}
+MAXIT_PRUEBA <- 5
+
+# No se fija una nueva semilla aquí.
+# mice.mids() continúa desde lastSeedValue almacenado en el objeto mids.
+imp_prueba <- mice.mids(
+  imp_para_prueba,
+  newdata = prueba_para_imputar,
+  maxit = MAXIT_PRUEBA,
+  printFlag = FALSE
+)
+
+imp_prueba
+```
+
+# 15. Extracción de las cinco versiones de prueba
+
+```{r completar_prueba}
+bases_prueba_imputadas <- complete(
+  imp_prueba,
+  action = "all"
+)
+
+stopifnot(
+  length(
+    bases_prueba_imputadas
+  ) == 5
+)
+
+names(
+  bases_prueba_imputadas
+) <- paste0(
+  "prueba_imp_",
+  1:5
+)
+
+cat(
+  "Se generaron",
+  length(bases_prueba_imputadas),
+  "bases de prueba.\n"
+)
+```
+
+# 16. Verificaciones de integridad
+
+## 16.1 No deben quedar faltantes en los ocho predictores
+
+```{r validar_faltantes_prueba}
+tabla_faltantes_final <- map_dfr(
+  seq_along(
+    bases_prueba_imputadas
+  ),
+  function(i) {
+
+    tibble(
+      imputacion = i,
+      variable = variables_modelado,
+      faltantes = vapply(
+        variables_modelado,
+        function(v) {
+          sum(
+            is.na(
+              bases_prueba_imputadas[
+                [i]
+              ][[v]]
+            )
+          )
+        },
+        FUN.VALUE = integer(1)
+      )
+    )
+  }
+)
+
+tabla_faltantes_final
+
+if (
+  any(
+    tabla_faltantes_final$faltantes > 0
+  )
+) {
+
+  stop(
+    "Alguna de las cinco bases de prueba todavía contiene faltantes."
+  )
+}
+
+cat(
+  "✓ Las cinco bases de prueba están completas en los predictores.\n"
+)
+```
+
+## 16.2 Los identificadores y la variable objetivo no deben cambiar
+
+```{r validar_ids_target}
+for (
+  i in seq_along(
+    bases_prueba_imputadas
+  )
+) {
+
+  actual <- bases_prueba_imputadas[[i]]
+
+  stopifnot(
+    identical(
+      as.character(
+        actual$id_registro
+      ),
+      as.character(
+        prueba_original$id_registro
+      )
+    )
+  )
+
+  stopifnot(
+    identical(
+      as.character(
+        actual$categoria_calidad_nombre
+      ),
+      as.character(
+        prueba_original$categoria_calidad_nombre
+      )
+    )
+  )
+
+  stopifnot(
+    identical(
+      as.character(
+        actual$categoria_calidad
+      ),
+      as.character(
+        prueba_original$categoria_calidad
+      )
+    )
+  )
+}
+
+cat(
+  "✓ Identificadores y variable objetivo permanecen intactos.\n"
+)
+```
+
+## 16.3 Los valores originalmente observados en prueba no deben modificarse
+
+```{r validar_observados_prueba}
+control_observados_prueba <- map_dfr(
+  seq_along(
+    bases_prueba_imputadas
+  ),
+  function(i) {
+
+    verificar_observados(
+      prueba_original,
+      bases_prueba_imputadas[[i]]
+    ) %>%
+      mutate(
+        imputacion = i,
+        .before = 1
+      )
+  }
+)
+
+discrepancias_prueba <- (
+  control_observados_prueba %>%
+    filter(
+      discrepancias > 0
+    )
+)
+
+print(
+  discrepancias_prueba
+)
+
+if (
+  nrow(
+    discrepancias_prueba
+  ) > 0
+) {
+
+  stop(
+    "Se modificaron valores originalmente observados del conjunto de prueba."
+  )
+}
+
+cat(
+  "✓ Los valores observados de prueba fueron preservados.\n"
+)
+```
+
+# 17. Variabilidad de las imputaciones de prueba
+
+```{r variabilidad_prueba}
+variables_imputadas_prueba <- variables_modelado[
+  vapply(
+    variables_modelado,
+    function(v) {
+      anyNA(
+        prueba_original[[v]]
+      )
+    },
+    FUN.VALUE = logical(1)
+  )
+]
+
+resumen_variabilidad <- map_dfr(
+  variables_imputadas_prueba,
+  function(v) {
+
+    valores <- lapply(
+      bases_prueba_imputadas,
+      function(df) {
+        as.character(
+          df[[v]]
+        )
+      }
+    )
+
+    matriz_valores <- do.call(
+      cbind,
+      valores
+    )
+
+    n_distintos <- apply(
+      matriz_valores,
+      1,
+      function(x) {
+        length(
+          unique(x)
+        )
+      }
+    )
+
+    tibble(
+      variable = v,
+      registros_imputados_originalmente = sum(
+        is.na(
+          prueba_original[[v]]
+        )
+      ),
+      registros_con_variacion_entre_imputaciones = sum(
+        n_distintos > 1 &
+          is.na(
+            prueba_original[[v]]
+          )
+      )
+    )
+  }
+)
+
+resumen_variabilidad
+```
+
+# 18. Exportación
+
+```{r exportar}
+directorio_salida <- "resultados_imputacion_prueba_80_20"
+
+dir.create(
+  directorio_salida,
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+# Cinco archivos independientes
+for (
+  i in seq_along(
+    bases_prueba_imputadas
+  )
+) {
+
+  ruta_salida <- file.path(
+    directorio_salida,
+    paste0(
+      "prueba_imp_",
+      i,
+      ".xlsx"
+    )
+  )
+
+  openxlsx::write.xlsx(
+    bases_prueba_imputadas[[i]],
+    file = ruta_salida,
+    overwrite = TRUE
+  )
+}
+
+# Libro con cinco hojas
+openxlsx::write.xlsx(
+  bases_prueba_imputadas,
+  file = file.path(
+    directorio_salida,
+    "prueba_5_imputaciones.xlsx"
+  ),
+  overwrite = TRUE
+)
+
+# Objetos reproducibles
+saveRDS(
+  imp_entrenamiento,
+  file = file.path(
+    directorio_salida,
+    "imp_entrenamiento_original_cargado.rds"
+  )
+)
+
+saveRDS(
+  imp_para_prueba,
+  file = file.path(
+    directorio_salida,
+    "imp_entrenamiento_preparado_para_prueba.rds"
+  )
+)
+
+saveRDS(
+  imp_prueba,
+  file = file.path(
+    directorio_salida,
+    "imp_prueba.rds"
+  )
+)
+
+# Tablas de control
+openxlsx::write.xlsx(
+  list(
+    control_split_80_20 = control_split_80_20,
+    faltantes_originales = resumen_faltantes,
+    niveles_solo_prueba = niveles_solo_prueba,
+    verificacion_datos_mids = verificacion_datos_mids,
+    verificacion_mids = verificacion_mids,
+    verificacion_post_niveles = verificacion_post_niveles,
+    faltantes_finales = tabla_faltantes_final,
+    variabilidad_imputaciones = resumen_variabilidad
+  ),
+  file = file.path(
+    directorio_salida,
+    "controles_imputacion_prueba.xlsx"
+  ),
+  overwrite = TRUE
+)
+
+cat(
+  "Archivos exportados en:\n",
+  normalizePath(
+    directorio_salida
+  ),
+  "\n"
+)
+```
+
+# 19. Archivos que deben utilizarse en el Bloque 6
+
+Después de ejecutar correctamente este documento, utilice:
+
+```text
+prueba_imp_1.xlsx
+prueba_imp_2.xlsx
+prueba_imp_3.xlsx
+prueba_imp_4.xlsx
+prueba_imp_5.xlsx
+```
+
+junto con:
+
+```text
+entrenamiento_imp_1.xlsx
+entrenamiento_imp_2.xlsx
+entrenamiento_imp_3.xlsx
+entrenamiento_imp_4.xlsx
+entrenamiento_imp_5.xlsx
+```
+
+El Bloque 6 emparejará el modelo ajustado con `entrenamiento_imp_i.xlsx` con la versión `prueba_imp_i.xlsx` y posteriormente promediará las probabilidades de clasificación.
+
+# 20. Información de la sesión
+
+```{r session_info}
+sessionInfo()
+```

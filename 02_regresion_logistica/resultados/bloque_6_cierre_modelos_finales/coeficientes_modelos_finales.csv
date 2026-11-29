@@ -1,0 +1,1126 @@
+﻿imputacion,clase_codigo,clase,feature,coeficiente,coef_abs
+1,0,No especialidad,categoricas__pais_origen_Brazil,-0.2777788899648587,0.2777788899648587
+1,0,No especialidad,categoricas__pais_origen_Burundi,-0.006368965605313321,0.006368965605313321
+1,0,No especialidad,categoricas__pais_origen_China,-0.020787735270544637,0.020787735270544637
+1,0,No especialidad,categoricas__pais_origen_Colombia,-0.09333968772891843,0.09333968772891843
+1,0,No especialidad,categoricas__pais_origen_Costa Rica,-0.1916819621550581,0.1916819621550581
+1,0,No especialidad,categoricas__pais_origen_Cote d'Ivoire,0.10373561763682498,0.10373561763682498
+1,0,No especialidad,categoricas__pais_origen_Ecuador,-0.007189855714031579,0.007189855714031579
+1,0,No especialidad,categoricas__pais_origen_El Salvador,-0.19103683380723477,0.19103683380723477
+1,0,No especialidad,categoricas__pais_origen_Ethiopia,-0.34673455884553744,0.34673455884553744
+1,0,No especialidad,categoricas__pais_origen_Guatemala,0.39505163826598183,0.39505163826598183
+1,0,No especialidad,categoricas__pais_origen_Haiti,0.16216633000651257,0.16216633000651257
+1,0,No especialidad,categoricas__pais_origen_Honduras,0.23331757171281733,0.23331757171281733
+1,0,No especialidad,categoricas__pais_origen_India,0.16679264221336723,0.16679264221336723
+1,0,No especialidad,categoricas__pais_origen_Indonesia,-0.031138291200804746,0.031138291200804746
+1,0,No especialidad,categoricas__pais_origen_Kenya,-0.313651950027187,0.313651950027187
+1,0,No especialidad,categoricas__pais_origen_Laos,-0.022186769287174377,0.022186769287174377
+1,0,No especialidad,categoricas__pais_origen_Malawi,-0.05066605145048804,0.05066605145048804
+1,0,No especialidad,categoricas__pais_origen_Mauritius,-0.016866144015188746,0.016866144015188746
+1,0,No especialidad,categoricas__pais_origen_Mexico,0.5571751969627179,0.5571751969627179
+1,0,No especialidad,categoricas__pais_origen_Myanmar,-0.08996159612371081,0.08996159612371081
+1,0,No especialidad,categoricas__pais_origen_Nicaragua,0.34483447081201235,0.34483447081201235
+1,0,No especialidad,categoricas__pais_origen_Panama,-0.06412119347673742,0.06412119347673742
+1,0,No especialidad,categoricas__pais_origen_Peru,0.0693988112877443,0.0693988112877443
+1,0,No especialidad,categoricas__pais_origen_Philippines,0.07337884595259184,0.07337884595259184
+1,0,No especialidad,categoricas__pais_origen_Rwanda,-0.004286624974893319,0.004286624974893319
+1,0,No especialidad,categoricas__pais_origen_Taiwan,-0.18759494507117142,0.18759494507117142
+1,0,No especialidad,"categoricas__pais_origen_Tanzania, United Republic Of",-0.25421862728202493,0.25421862728202493
+1,0,No especialidad,categoricas__pais_origen_Thailand,0.066770863553027,0.066770863553027
+1,0,No especialidad,categoricas__pais_origen_Uganda,-0.26782917977253,0.26782917977253
+1,0,No especialidad,categoricas__pais_origen_United States,-0.0016939423293557889,0.0016939423293557889
+1,0,No especialidad,categoricas__pais_origen_United States (Hawaii),-0.049901443758235756,0.049901443758235756
+1,0,No especialidad,categoricas__pais_origen_United States (Puerto Rico),0.09009189345762375,0.09009189345762375
+1,0,No especialidad,categoricas__pais_origen_Vietnam,-0.05700657469174019,0.05700657469174019
+1,0,No especialidad,categoricas__pais_origen_Zambia,-0.014114298668728636,0.014114298668728636
+1,0,No especialidad,categoricas__variedad_Arusha,-0.06475759636667805,0.06475759636667805
+1,0,No especialidad,categoricas__variedad_Blue Mountain,-0.034191953054800835,0.034191953054800835
+1,0,No especialidad,categoricas__variedad_Bourbon,0.10277012247762297,0.10277012247762297
+1,0,No especialidad,categoricas__variedad_Catimor,-0.06756371977841547,0.06756371977841547
+1,0,No especialidad,categoricas__variedad_Catuai,0.15326361593567922,0.15326361593567922
+1,0,No especialidad,categoricas__variedad_Caturra,-0.19768324321455552,0.19768324321455552
+1,0,No especialidad,categoricas__variedad_Ethiopian Heirlooms,-0.039156909878390586,0.039156909878390586
+1,0,No especialidad,categoricas__variedad_Ethiopian Yirgacheffe,-0.003196059433720212,0.003196059433720212
+1,0,No especialidad,categoricas__variedad_Gesha,-0.10354891175982088,0.10354891175982088
+1,0,No especialidad,categoricas__variedad_Hawaiian Kona,-0.009919742947322393,0.009919742947322393
+1,0,No especialidad,categoricas__variedad_Java,0.11561105363928834,0.11561105363928834
+1,0,No especialidad,categoricas__variedad_Mandheling,-0.0362623695493999,0.0362623695493999
+1,0,No especialidad,categoricas__variedad_Marigojipe,-0.007601377438665079,0.007601377438665079
+1,0,No especialidad,categoricas__variedad_Moka Peaberry,-0.012887648132238362,0.012887648132238362
+1,0,No especialidad,categoricas__variedad_Mundo Novo,0.014175695564723869,0.014175695564723869
+1,0,No especialidad,categoricas__variedad_Other,-0.14684338882259515,0.14684338882259515
+1,0,No especialidad,categoricas__variedad_Pacamara,-0.21628102724681159,0.21628102724681159
+1,0,No especialidad,categoricas__variedad_Pacas,0.16977333100269565,0.16977333100269565
+1,0,No especialidad,categoricas__variedad_Pache Comun,-0.0016939423293557889,0.0016939423293557889
+1,0,No especialidad,categoricas__variedad_Peaberry,0.11806238042860577,0.11806238042860577
+1,0,No especialidad,categoricas__variedad_Ruiru 11,-0.02627701711515303,0.02627701711515303
+1,0,No especialidad,categoricas__variedad_SL14,-0.14811453760352034,0.14811453760352034
+1,0,No especialidad,categoricas__variedad_SL28,-0.16528930292302998,0.16528930292302998
+1,0,No especialidad,categoricas__variedad_SL34,-0.15908590781338833,0.15908590781338833
+1,0,No especialidad,categoricas__variedad_Sulawesi,-0.026921838538705067,0.026921838538705067
+1,0,No especialidad,categoricas__variedad_Sumatra,-0.0603280490246179,0.0603280490246179
+1,0,No especialidad,categoricas__variedad_Sumatra Lintong,-0.04015320270610683,0.04015320270610683
+1,0,No especialidad,categoricas__variedad_Typica,0.4439396963730386,0.4439396963730386
+1,0,No especialidad,categoricas__variedad_Yellow Bourbon,0.15271961089538122,0.15271961089538122
+1,0,No especialidad,categoricas__metodo_procesamiento_Natural / Dry,-0.12757028563293552,0.12757028563293552
+1,0,No especialidad,categoricas__metodo_procesamiento_Other,-0.037000553893825415,0.037000553893825415
+1,0,No especialidad,categoricas__metodo_procesamiento_Pulped natural / honey,-0.12405617175099579,0.12405617175099579
+1,0,No especialidad,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.45806756529732856,0.45806756529732856
+1,0,No especialidad,categoricas__metodo_procesamiento_Washed / Wet,0.4492523372148496,0.4492523372148496
+1,0,No especialidad,categoricas__color_Blue-Green,0.04753284184220242,0.04753284184220242
+1,0,No especialidad,categoricas__color_Bluish-Green,-0.28049501461742693,0.28049501461742693
+1,0,No especialidad,categoricas__color_Green,-0.06448006658501482,0.06448006658501482
+1,0,No especialidad,numericas__altitud_metros,-0.43947210815899884,0.43947210815899884
+1,0,No especialidad,numericas__humedad,0.23910230895420986,0.23910230895420986
+1,0,No especialidad,numericas__defectos_categoria_1,0.08298660099953122,0.08298660099953122
+1,0,No especialidad,numericas__defectos_categoria_2,0.4078392411178995,0.4078392411178995
+1,1,Especialidad estándar,categoricas__pais_origen_Brazil,0.33152541886224685,0.33152541886224685
+1,1,Especialidad estándar,categoricas__pais_origen_Burundi,0.02989286715688094,0.02989286715688094
+1,1,Especialidad estándar,categoricas__pais_origen_China,-0.07020670169628694,0.07020670169628694
+1,1,Especialidad estándar,categoricas__pais_origen_Colombia,0.3202580871221491,0.3202580871221491
+1,1,Especialidad estándar,categoricas__pais_origen_Costa Rica,-0.08250022997603489,0.08250022997603489
+1,1,Especialidad estándar,categoricas__pais_origen_Cote d'Ivoire,-0.0947687039908673,0.0947687039908673
+1,1,Especialidad estándar,categoricas__pais_origen_Ecuador,0.02250959520527142,0.02250959520527142
+1,1,Especialidad estándar,categoricas__pais_origen_El Salvador,-0.04277958277548468,0.04277958277548468
+1,1,Especialidad estándar,categoricas__pais_origen_Ethiopia,-0.21856096185142918,0.21856096185142918
+1,1,Especialidad estándar,categoricas__pais_origen_Guatemala,-0.05541174394109902,0.05541174394109902
+1,1,Especialidad estándar,categoricas__pais_origen_Haiti,-0.054526464424863745,0.054526464424863745
+1,1,Especialidad estándar,categoricas__pais_origen_Honduras,0.05080978054332386,0.05080978054332386
+1,1,Especialidad estándar,categoricas__pais_origen_India,-0.10170781357021887,0.10170781357021887
+1,1,Especialidad estándar,categoricas__pais_origen_Indonesia,0.048435043001116146,0.048435043001116146
+1,1,Especialidad estándar,categoricas__pais_origen_Kenya,-0.08116881132929904,0.08116881132929904
+1,1,Especialidad estándar,categoricas__pais_origen_Laos,0.0458052512150093,0.0458052512150093
+1,1,Especialidad estándar,categoricas__pais_origen_Malawi,0.14110003896199425,0.14110003896199425
+1,1,Especialidad estándar,categoricas__pais_origen_Mauritius,0.02035984581938593,0.02035984581938593
+1,1,Especialidad estándar,categoricas__pais_origen_Mexico,-0.026635181639135856,0.026635181639135856
+1,1,Especialidad estándar,categoricas__pais_origen_Myanmar,0.14031595296623334,0.14031595296623334
+1,1,Especialidad estándar,categoricas__pais_origen_Nicaragua,-0.2222600126948952,0.2222600126948952
+1,1,Especialidad estándar,categoricas__pais_origen_Panama,-0.12678363732044176,0.12678363732044176
+1,1,Especialidad estándar,categoricas__pais_origen_Peru,-0.26027438662648117,0.26027438662648117
+1,1,Especialidad estándar,categoricas__pais_origen_Philippines,-0.012420938986400993,0.012420938986400993
+1,1,Especialidad estándar,categoricas__pais_origen_Rwanda,0.0316532156375823,0.0316532156375823
+1,1,Especialidad estándar,categoricas__pais_origen_Taiwan,0.08765768611948059,0.08765768611948059
+1,1,Especialidad estándar,"categoricas__pais_origen_Tanzania, United Republic Of",0.47066694320505326,0.47066694320505326
+1,1,Especialidad estándar,categoricas__pais_origen_Thailand,-0.01628764610196043,0.01628764610196043
+1,1,Especialidad estándar,categoricas__pais_origen_Uganda,0.047738584182142184,0.047738584182142184
+1,1,Especialidad estándar,categoricas__pais_origen_United States,0.03442786904382335,0.03442786904382335
+1,1,Especialidad estándar,categoricas__pais_origen_United States (Hawaii),-0.3095642898052849,0.3095642898052849
+1,1,Especialidad estándar,categoricas__pais_origen_United States (Puerto Rico),-0.03643446128604132,0.03643446128604132
+1,1,Especialidad estándar,categoricas__pais_origen_Vietnam,0.1412039752991652,0.1412039752991652
+1,1,Especialidad estándar,categoricas__pais_origen_Zambia,0.023484853372491357,0.023484853372491357
+1,1,Especialidad estándar,categoricas__variedad_Arusha,0.11391534577201866,0.11391534577201866
+1,1,Especialidad estándar,categoricas__variedad_Blue Mountain,0.04704582363405313,0.04704582363405313
+1,1,Especialidad estándar,categoricas__variedad_Bourbon,-0.027169334882733213,0.027169334882733213
+1,1,Especialidad estándar,categoricas__variedad_Catimor,0.11534542757795017,0.11534542757795017
+1,1,Especialidad estándar,categoricas__variedad_Catuai,0.17998137377276793,0.17998137377276793
+1,1,Especialidad estándar,categoricas__variedad_Caturra,0.3170506469603977,0.3170506469603977
+1,1,Especialidad estándar,categoricas__variedad_Ethiopian Heirlooms,0.018695045014849993,0.018695045014849993
+1,1,Especialidad estándar,categoricas__variedad_Ethiopian Yirgacheffe,0.03563037634554813,0.03563037634554813
+1,1,Especialidad estándar,categoricas__variedad_Gesha,0.09566811276271728,0.09566811276271728
+1,1,Especialidad estándar,categoricas__variedad_Hawaiian Kona,-0.3842263997575798,0.3842263997575798
+1,1,Especialidad estándar,categoricas__variedad_Java,-0.04767372277504961,0.04767372277504961
+1,1,Especialidad estándar,categoricas__variedad_Mandheling,-0.011255474612112647,0.011255474612112647
+1,1,Especialidad estándar,categoricas__variedad_Marigojipe,0.029224558129054497,0.029224558129054497
+1,1,Especialidad estándar,categoricas__variedad_Moka Peaberry,0.019760428835806417,0.019760428835806417
+1,1,Especialidad estándar,categoricas__variedad_Mundo Novo,-0.03912858087405514,0.03912858087405514
+1,1,Especialidad estándar,categoricas__variedad_Other,-0.08705943153714417,0.08705943153714417
+1,1,Especialidad estándar,categoricas__variedad_Pacamara,-0.12839270075014103,0.12839270075014103
+1,1,Especialidad estándar,categoricas__variedad_Pacas,-0.01171642713437406,0.01171642713437406
+1,1,Especialidad estándar,categoricas__variedad_Pache Comun,0.03442786904382335,0.03442786904382335
+1,1,Especialidad estándar,categoricas__variedad_Peaberry,0.025953715532110674,0.025953715532110674
+1,1,Especialidad estándar,categoricas__variedad_Ruiru 11,0.027484540145011938,0.027484540145011938
+1,1,Especialidad estándar,categoricas__variedad_SL14,0.03209033585368283,0.03209033585368283
+1,1,Especialidad estándar,categoricas__variedad_SL28,0.07228409665581234,0.07228409665581234
+1,1,Especialidad estándar,categoricas__variedad_SL34,-0.1629706239810924,0.1629706239810924
+1,1,Especialidad estándar,categoricas__variedad_Sulawesi,0.04226227216391577,0.04226227216391577
+1,1,Especialidad estándar,categoricas__variedad_Sumatra,-0.08015868835681494,0.08015868835681494
+1,1,Especialidad estándar,categoricas__variedad_Sumatra Lintong,-0.11978287620657822,0.11978287620657822
+1,1,Especialidad estándar,categoricas__variedad_Typica,0.1064938433544336,0.1064938433544336
+1,1,Especialidad estándar,categoricas__variedad_Yellow Bourbon,-0.038226110989151074,0.038226110989151074
+1,1,Especialidad estándar,categoricas__metodo_procesamiento_Natural / Dry,-0.0859335191622575,0.0859335191622575
+1,1,Especialidad estándar,categoricas__metodo_procesamiento_Other,0.2552756974137694,0.2552756974137694
+1,1,Especialidad estándar,categoricas__metodo_procesamiento_Pulped natural / honey,0.058643636017681314,0.058643636017681314
+1,1,Especialidad estándar,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.055671035559132234,0.055671035559132234
+1,1,Especialidad estándar,categoricas__metodo_procesamiento_Washed / Wet,0.003238660987084088,0.003238660987084088
+1,1,Especialidad estándar,categoricas__color_Blue-Green,0.00938892796832708,0.00938892796832708
+1,1,Especialidad estándar,categoricas__color_Bluish-Green,0.10338268694355988,0.10338268694355988
+1,1,Especialidad estándar,categoricas__color_Green,0.06278182478526176,0.06278182478526176
+1,1,Especialidad estándar,numericas__altitud_metros,-0.22115748159317034,0.22115748159317034
+1,1,Especialidad estándar,numericas__humedad,0.043825085278275805,0.043825085278275805
+1,1,Especialidad estándar,numericas__defectos_categoria_1,-0.10541934828461276,0.10541934828461276
+1,1,Especialidad estándar,numericas__defectos_categoria_2,-0.02367312501321155,0.02367312501321155
+1,2,Especialidad alta,categoricas__pais_origen_Brazil,-0.05374652889739036,0.05374652889739036
+1,2,Especialidad alta,categoricas__pais_origen_Burundi,-0.02352390155156762,0.02352390155156762
+1,2,Especialidad alta,categoricas__pais_origen_China,0.09099443696683172,0.09099443696683172
+1,2,Especialidad alta,categoricas__pais_origen_Colombia,-0.2269183993932368,0.2269183993932368
+1,2,Especialidad alta,categoricas__pais_origen_Costa Rica,0.27418219213109213,0.27418219213109213
+1,2,Especialidad alta,categoricas__pais_origen_Cote d'Ivoire,-0.008966913645957706,0.008966913645957706
+1,2,Especialidad alta,categoricas__pais_origen_Ecuador,-0.01531973949123985,0.01531973949123985
+1,2,Especialidad alta,categoricas__pais_origen_El Salvador,0.23381641658271962,0.23381641658271962
+1,2,Especialidad alta,categoricas__pais_origen_Ethiopia,0.5652955206969498,0.5652955206969498
+1,2,Especialidad alta,categoricas__pais_origen_Guatemala,-0.3396398943248827,0.3396398943248827
+1,2,Especialidad alta,categoricas__pais_origen_Haiti,-0.1076398655816493,0.1076398655816493
+1,2,Especialidad alta,categoricas__pais_origen_Honduras,-0.2841273522561447,0.2841273522561447
+1,2,Especialidad alta,categoricas__pais_origen_India,-0.06508482864314839,0.06508482864314839
+1,2,Especialidad alta,categoricas__pais_origen_Indonesia,-0.017296751800310636,0.017296751800310636
+1,2,Especialidad alta,categoricas__pais_origen_Kenya,0.39482076135648675,0.39482076135648675
+1,2,Especialidad alta,categoricas__pais_origen_Laos,-0.023618481927834712,0.023618481927834712
+1,2,Especialidad alta,categoricas__pais_origen_Malawi,-0.09043398751150612,0.09043398751150612
+1,2,Especialidad alta,categoricas__pais_origen_Mauritius,-0.003493701804197182,0.003493701804197182
+1,2,Especialidad alta,categoricas__pais_origen_Mexico,-0.5305400153235853,0.5305400153235853
+1,2,Especialidad alta,categoricas__pais_origen_Myanmar,-0.05035435684252282,0.05035435684252282
+1,2,Especialidad alta,categoricas__pais_origen_Nicaragua,-0.12257445811711738,0.12257445811711738
+1,2,Especialidad alta,categoricas__pais_origen_Panama,0.1909048307971783,0.1909048307971783
+1,2,Especialidad alta,categoricas__pais_origen_Peru,0.1908755753387368,0.1908755753387368
+1,2,Especialidad alta,categoricas__pais_origen_Philippines,-0.06095790696619073,0.06095790696619073
+1,2,Especialidad alta,categoricas__pais_origen_Rwanda,-0.02736659066268898,0.02736659066268898
+1,2,Especialidad alta,categoricas__pais_origen_Taiwan,0.09993725895168523,0.09993725895168523
+1,2,Especialidad alta,"categoricas__pais_origen_Tanzania, United Republic Of",-0.21644831592302372,0.21644831592302372
+1,2,Especialidad alta,categoricas__pais_origen_Thailand,-0.05048321745106717,0.05048321745106717
+1,2,Especialidad alta,categoricas__pais_origen_Uganda,0.2200905955903894,0.2200905955903894
+1,2,Especialidad alta,categoricas__pais_origen_United States,-0.03273392671446755,0.03273392671446755
+1,2,Especialidad alta,categoricas__pais_origen_United States (Hawaii),0.3594657335635126,0.3594657335635126
+1,2,Especialidad alta,categoricas__pais_origen_United States (Puerto Rico),-0.053657432171582,0.053657432171582
+1,2,Especialidad alta,categoricas__pais_origen_Vietnam,-0.08419740060742376,0.08419740060742376
+1,2,Especialidad alta,categoricas__pais_origen_Zambia,-0.009370554703762725,0.009370554703762725
+1,2,Especialidad alta,categoricas__variedad_Arusha,-0.049157749405340456,0.049157749405340456
+1,2,Especialidad alta,categoricas__variedad_Blue Mountain,-0.012853870579252418,0.012853870579252418
+1,2,Especialidad alta,categoricas__variedad_Bourbon,-0.07560078759488953,0.07560078759488953
+1,2,Especialidad alta,categoricas__variedad_Catimor,-0.04778170779953498,0.04778170779953498
+1,2,Especialidad alta,categoricas__variedad_Catuai,-0.3332449897084516,0.3332449897084516
+1,2,Especialidad alta,categoricas__variedad_Caturra,-0.11936740374584982,0.11936740374584982
+1,2,Especialidad alta,categoricas__variedad_Ethiopian Heirlooms,0.020461864863540357,0.020461864863540357
+1,2,Especialidad alta,categoricas__variedad_Ethiopian Yirgacheffe,-0.032434316911827896,0.032434316911827896
+1,2,Especialidad alta,categoricas__variedad_Gesha,0.007880798997102157,0.007880798997102157
+1,2,Especialidad alta,categoricas__variedad_Hawaiian Kona,0.39414614270490406,0.39414614270490406
+1,2,Especialidad alta,categoricas__variedad_Java,-0.0679373308642385,0.0679373308642385
+1,2,Especialidad alta,categoricas__variedad_Mandheling,0.04751784416151238,0.04751784416151238
+1,2,Especialidad alta,categoricas__variedad_Marigojipe,-0.021623180690389415,0.021623180690389415
+1,2,Especialidad alta,categoricas__variedad_Moka Peaberry,-0.006872780703568054,0.006872780703568054
+1,2,Especialidad alta,categoricas__variedad_Mundo Novo,0.024952885309330854,0.024952885309330854
+1,2,Especialidad alta,categoricas__variedad_Other,0.23390282035974133,0.23390282035974133
+1,2,Especialidad alta,categoricas__variedad_Pacamara,0.3446737279969527,0.3446737279969527
+1,2,Especialidad alta,categoricas__variedad_Pacas,-0.15805690386832336,0.15805690386832336
+1,2,Especialidad alta,categoricas__variedad_Pache Comun,-0.03273392671446755,0.03273392671446755
+1,2,Especialidad alta,categoricas__variedad_Peaberry,-0.1440160959607162,0.1440160959607162
+1,2,Especialidad alta,categoricas__variedad_Ruiru 11,-0.0012075230298588986,0.0012075230298588986
+1,2,Especialidad alta,categoricas__variedad_SL14,0.11602420174983671,0.11602420174983671
+1,2,Especialidad alta,categoricas__variedad_SL28,0.09300520626721669,0.09300520626721669
+1,2,Especialidad alta,categoricas__variedad_SL34,0.32205653179447835,0.32205653179447835
+1,2,Especialidad alta,categoricas__variedad_Sulawesi,-0.01534043362521095,0.01534043362521095
+1,2,Especialidad alta,categoricas__variedad_Sumatra,0.14048673738143277,0.14048673738143277
+1,2,Especialidad alta,categoricas__variedad_Sumatra Lintong,0.15993607891268496,0.15993607891268496
+1,2,Especialidad alta,categoricas__variedad_Typica,-0.5504335397274945,0.5504335397274945
+1,2,Especialidad alta,categoricas__variedad_Yellow Bourbon,-0.1144934999062326,0.1144934999062326
+1,2,Especialidad alta,categoricas__metodo_procesamiento_Natural / Dry,0.2135038047951733,0.2135038047951733
+1,2,Especialidad alta,categoricas__metodo_procesamiento_Other,-0.21827514351994368,0.21827514351994368
+1,2,Especialidad alta,categoricas__metodo_procesamiento_Pulped natural / honey,0.06541253573331564,0.06541253573331564
+1,2,Especialidad alta,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.513738600856448,0.513738600856448
+1,2,Especialidad alta,categoricas__metodo_procesamiento_Washed / Wet,-0.45249099820191274,0.45249099820191274
+1,2,Especialidad alta,categoricas__color_Blue-Green,-0.05692176981052965,0.05692176981052965
+1,2,Especialidad alta,categoricas__color_Bluish-Green,0.1771123276738635,0.1771123276738635
+1,2,Especialidad alta,categoricas__color_Green,0.0016982417997575285,0.0016982417997575285
+1,2,Especialidad alta,numericas__altitud_metros,0.6606295897522102,0.6606295897522102
+1,2,Especialidad alta,numericas__humedad,-0.28292739423248053,0.28292739423248053
+1,2,Especialidad alta,numericas__defectos_categoria_1,0.02243274728508615,0.02243274728508615
+1,2,Especialidad alta,numericas__defectos_categoria_2,-0.384166116104693,0.384166116104693
+2,0,No especialidad,categoricas__pais_origen_Brazil,-0.2863020941497638,0.2863020941497638
+2,0,No especialidad,categoricas__pais_origen_Burundi,-0.005613920987828945,0.005613920987828945
+2,0,No especialidad,categoricas__pais_origen_China,0.03557821880258566,0.03557821880258566
+2,0,No especialidad,categoricas__pais_origen_Colombia,-0.07215929375185282,0.07215929375185282
+2,0,No especialidad,categoricas__pais_origen_Costa Rica,-0.22677238275025055,0.22677238275025055
+2,0,No especialidad,categoricas__pais_origen_Cote d'Ivoire,0.0802389628408415,0.0802389628408415
+2,0,No especialidad,categoricas__pais_origen_Ecuador,-0.009043570924013783,0.009043570924013783
+2,0,No especialidad,categoricas__pais_origen_El Salvador,-0.13315328599530993,0.13315328599530993
+2,0,No especialidad,categoricas__pais_origen_Ethiopia,-0.3196633577401435,0.3196633577401435
+2,0,No especialidad,categoricas__pais_origen_Guatemala,0.3571354678223258,0.3571354678223258
+2,0,No especialidad,categoricas__pais_origen_Haiti,0.15258406691669454,0.15258406691669454
+2,0,No especialidad,categoricas__pais_origen_Honduras,0.20215133539968655,0.20215133539968655
+2,0,No especialidad,categoricas__pais_origen_India,0.21358296542115512,0.21358296542115512
+2,0,No especialidad,categoricas__pais_origen_Indonesia,-0.03072240658932089,0.03072240658932089
+2,0,No especialidad,categoricas__pais_origen_Kenya,-0.30389445171665574,0.30389445171665574
+2,0,No especialidad,categoricas__pais_origen_Laos,-0.01809891020287286,0.01809891020287286
+2,0,No especialidad,categoricas__pais_origen_Malawi,-0.04896536566408638,0.04896536566408638
+2,0,No especialidad,categoricas__pais_origen_Mauritius,-0.017029735006014582,0.017029735006014582
+2,0,No especialidad,categoricas__pais_origen_Mexico,0.61291879948504,0.61291879948504
+2,0,No especialidad,categoricas__pais_origen_Myanmar,-0.09732348688970932,0.09732348688970932
+2,0,No especialidad,categoricas__pais_origen_Nicaragua,0.31127445723876235,0.31127445723876235
+2,0,No especialidad,categoricas__pais_origen_Panama,-0.07073222053231921,0.07073222053231921
+2,0,No especialidad,categoricas__pais_origen_Peru,-0.018187872013293138,0.018187872013293138
+2,0,No especialidad,categoricas__pais_origen_Philippines,0.1091513042173961,0.1091513042173961
+2,0,No especialidad,categoricas__pais_origen_Rwanda,-0.004482896759430546,0.004482896759430546
+2,0,No especialidad,categoricas__pais_origen_Taiwan,-0.2128788447785104,0.2128788447785104
+2,0,No especialidad,"categoricas__pais_origen_Tanzania, United Republic Of",-0.2525885393772206,0.2525885393772206
+2,0,No especialidad,categoricas__pais_origen_Thailand,0.0537671817126671,0.0537671817126671
+2,0,No especialidad,categoricas__pais_origen_Uganda,-0.23359242267383662,0.23359242267383662
+2,0,No especialidad,categoricas__pais_origen_United States,-0.002715813393913949,0.002715813393913949
+2,0,No especialidad,categoricas__pais_origen_United States (Hawaii),-0.09263419178717469,0.09263419178717469
+2,0,No especialidad,categoricas__pais_origen_United States (Puerto Rico),0.07268194780779223,0.07268194780779223
+2,0,No especialidad,categoricas__pais_origen_Vietnam,-0.05239568889796251,0.05239568889796251
+2,0,No especialidad,categoricas__pais_origen_Zambia,-0.0117783768711418,0.0117783768711418
+2,0,No especialidad,categoricas__variedad_Arusha,-0.058167736063763756,0.058167736063763756
+2,0,No especialidad,categoricas__variedad_Blue Mountain,-0.049014336965687445,0.049014336965687445
+2,0,No especialidad,categoricas__variedad_Bourbon,0.18955746455711278,0.18955746455711278
+2,0,No especialidad,categoricas__variedad_Catimor,-0.15880909725597275,0.15880909725597275
+2,0,No especialidad,categoricas__variedad_Catuai,0.2819391081821157,0.2819391081821157
+2,0,No especialidad,categoricas__variedad_Caturra,-0.1002761630302861,0.1002761630302861
+2,0,No especialidad,categoricas__variedad_Ethiopian Heirlooms,-0.018609355838119863,0.018609355838119863
+2,0,No especialidad,categoricas__variedad_Ethiopian Yirgacheffe,-0.008587341991818126,0.008587341991818126
+2,0,No especialidad,categoricas__variedad_Gesha,-0.10412422866186385,0.10412422866186385
+2,0,No especialidad,categoricas__variedad_Hawaiian Kona,-0.05223857157934828,0.05223857157934828
+2,0,No especialidad,categoricas__variedad_Java,0.12991153341541795,0.12991153341541795
+2,0,No especialidad,categoricas__variedad_Mandheling,-0.0385753326552814,0.0385753326552814
+2,0,No especialidad,categoricas__variedad_Marigojipe,-0.006926509070365842,0.006926509070365842
+2,0,No especialidad,categoricas__variedad_Moka Peaberry,0.19730612126525168,0.19730612126525168
+2,0,No especialidad,categoricas__variedad_Mundo Novo,-0.0022026812497240237,0.0022026812497240237
+2,0,No especialidad,categoricas__variedad_Other,-0.09277466210010585,0.09277466210010585
+2,0,No especialidad,categoricas__variedad_Pacamara,-0.2793903772774792,0.2793903772774792
+2,0,No especialidad,categoricas__variedad_Pacas,0.16908020757813855,0.16908020757813855
+2,0,No especialidad,categoricas__variedad_Pache Comun,-0.002715813393913949,0.002715813393913949
+2,0,No especialidad,categoricas__variedad_Peaberry,0.0694946139109799,0.0694946139109799
+2,0,No especialidad,categoricas__variedad_Ruiru 11,-0.026156595210205986,0.026156595210205986
+2,0,No especialidad,categoricas__variedad_SL14,-0.1291686345271667,0.1291686345271667
+2,0,No especialidad,categoricas__variedad_SL28,-0.08671996554103394,0.08671996554103394
+2,0,No especialidad,categoricas__variedad_SL34,-0.22578996974431326,0.22578996974431326
+2,0,No especialidad,categoricas__variedad_Sulawesi,-0.01373203871737739,0.01373203871737739
+2,0,No especialidad,categoricas__variedad_Sumatra,-0.0686891276319436,0.0686891276319436
+2,0,No especialidad,categoricas__variedad_Sumatra Lintong,-0.04541830242674902,0.04541830242674902
+2,0,No especialidad,categoricas__variedad_Typica,0.3279323482866718,0.3279323482866718
+2,0,No especialidad,categoricas__variedad_Yellow Bourbon,-0.1167989780508143,0.1167989780508143
+2,0,No especialidad,categoricas__metodo_procesamiento_Natural / Dry,-0.18013585105313984,0.18013585105313984
+2,0,No especialidad,categoricas__metodo_procesamiento_Other,-0.03421736351854971,0.03421736351854971
+2,0,No especialidad,categoricas__metodo_procesamiento_Pulped natural / honey,-0.12307439634770842,0.12307439634770842
+2,0,No especialidad,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.3914652570637276,0.3914652570637276
+2,0,No especialidad,categoricas__metodo_procesamiento_Washed / Wet,0.40922844619548626,0.40922844619548626
+2,0,No especialidad,categoricas__color_Blue-Green,-0.21867536939575033,0.21867536939575033
+2,0,No especialidad,categoricas__color_Bluish-Green,-0.10903445282557524,0.10903445282557524
+2,0,No especialidad,categoricas__color_Green,0.008045400433696916,0.008045400433696916
+2,0,No especialidad,numericas__altitud_metros,-0.5358881413922345,0.5358881413922345
+2,0,No especialidad,numericas__humedad,0.2534867149733713,0.2534867149733713
+2,0,No especialidad,numericas__defectos_categoria_1,0.09293301284647805,0.09293301284647805
+2,0,No especialidad,numericas__defectos_categoria_2,0.4302007280997965,0.4302007280997965
+2,1,Especialidad estándar,categoricas__pais_origen_Brazil,0.3066047452147479,0.3066047452147479
+2,1,Especialidad estándar,categoricas__pais_origen_Burundi,0.0311436759231728,0.0311436759231728
+2,1,Especialidad estándar,categoricas__pais_origen_China,-0.06078228808576434,0.06078228808576434
+2,1,Especialidad estándar,categoricas__pais_origen_Colombia,0.371567386421627,0.371567386421627
+2,1,Especialidad estándar,categoricas__pais_origen_Costa Rica,-0.050616722508885464,0.050616722508885464
+2,1,Especialidad estándar,categoricas__pais_origen_Cote d'Ivoire,-0.07499374749648717,0.07499374749648717
+2,1,Especialidad estándar,categoricas__pais_origen_Ecuador,0.020366149019063206,0.020366149019063206
+2,1,Especialidad estándar,categoricas__pais_origen_El Salvador,-0.08572174647124886,0.08572174647124886
+2,1,Especialidad estándar,categoricas__pais_origen_Ethiopia,-0.22116081364154966,0.22116081364154966
+2,1,Especialidad estándar,categoricas__pais_origen_Guatemala,-0.043828283621982086,0.043828283621982086
+2,1,Especialidad estándar,categoricas__pais_origen_Haiti,-0.054330647710915135,0.054330647710915135
+2,1,Especialidad estándar,categoricas__pais_origen_Honduras,0.07312387764129363,0.07312387764129363
+2,1,Especialidad estándar,categoricas__pais_origen_India,-0.06757389084359988,0.06757389084359988
+2,1,Especialidad estándar,categoricas__pais_origen_Indonesia,0.026566553697148484,0.026566553697148484
+2,1,Especialidad estándar,categoricas__pais_origen_Kenya,-0.0893297037036157,0.0893297037036157
+2,1,Especialidad estándar,categoricas__pais_origen_Laos,0.04387732312691596,0.04387732312691596
+2,1,Especialidad estándar,categoricas__pais_origen_Malawi,0.13686221789746564,0.13686221789746564
+2,1,Especialidad estándar,categoricas__pais_origen_Mauritius,0.02030161629593296,0.02030161629593296
+2,1,Especialidad estándar,categoricas__pais_origen_Mexico,-0.04754095603155751,0.04754095603155751
+2,1,Especialidad estándar,categoricas__pais_origen_Myanmar,0.14802528706130214,0.14802528706130214
+2,1,Especialidad estándar,categoricas__pais_origen_Nicaragua,-0.16892562936719124,0.16892562936719124
+2,1,Especialidad estándar,categoricas__pais_origen_Panama,-0.13875763233448213,0.13875763233448213
+2,1,Especialidad estándar,categoricas__pais_origen_Peru,-0.2946794144518268,0.2946794144518268
+2,1,Especialidad estándar,categoricas__pais_origen_Philippines,-0.03414279175725212,0.03414279175725212
+2,1,Especialidad estándar,categoricas__pais_origen_Rwanda,0.029506392909588078,0.029506392909588078
+2,1,Especialidad estándar,categoricas__pais_origen_Taiwan,0.0877052575767201,0.0877052575767201
+2,1,Especialidad estándar,"categoricas__pais_origen_Tanzania, United Republic Of",0.45925008412449786,0.45925008412449786
+2,1,Especialidad estándar,categoricas__pais_origen_Thailand,0.011709986045066552,0.011709986045066552
+2,1,Especialidad estándar,categoricas__pais_origen_Uganda,0.046208611521794604,0.046208611521794604
+2,1,Especialidad estándar,categoricas__pais_origen_United States,0.031978039462810824,0.031978039462810824
+2,1,Especialidad estándar,categoricas__pais_origen_United States (Hawaii),-0.31490715923733653,0.31490715923733653
+2,1,Especialidad estándar,categoricas__pais_origen_United States (Puerto Rico),-0.02022774459999882,0.02022774459999882
+2,1,Especialidad estándar,categoricas__pais_origen_Vietnam,0.13841895499726692,0.13841895499726692
+2,1,Especialidad estándar,categoricas__pais_origen_Zambia,0.020907443383059283,0.020907443383059283
+2,1,Especialidad estándar,categoricas__variedad_Arusha,0.11808712492115966,0.11808712492115966
+2,1,Especialidad estándar,categoricas__variedad_Blue Mountain,0.06563587264003598,0.06563587264003598
+2,1,Especialidad estándar,categoricas__variedad_Bourbon,-0.02421713110394706,0.02421713110394706
+2,1,Especialidad estándar,categoricas__variedad_Catimor,0.1335803578767608,0.1335803578767608
+2,1,Especialidad estándar,categoricas__variedad_Catuai,0.12253104368333544,0.12253104368333544
+2,1,Especialidad estándar,categoricas__variedad_Caturra,0.22148670062639267,0.22148670062639267
+2,1,Especialidad estándar,categoricas__variedad_Ethiopian Heirlooms,0.029945837382539062,0.029945837382539062
+2,1,Especialidad estándar,categoricas__variedad_Ethiopian Yirgacheffe,0.1021576826043392,0.1021576826043392
+2,1,Especialidad estándar,categoricas__variedad_Gesha,0.14522336286499693,0.14522336286499693
+2,1,Especialidad estándar,categoricas__variedad_Hawaiian Kona,-0.392847706546457,0.392847706546457
+2,1,Especialidad estándar,categoricas__variedad_Java,-0.07006336975090893,0.07006336975090893
+2,1,Especialidad estándar,categoricas__variedad_Mandheling,0.020566447367886598,0.020566447367886598
+2,1,Especialidad estándar,categoricas__variedad_Marigojipe,0.02911840296043584,0.02911840296043584
+2,1,Especialidad estándar,categoricas__variedad_Moka Peaberry,-0.047685067718076624,0.047685067718076624
+2,1,Especialidad estándar,categoricas__variedad_Mundo Novo,-0.048705095195681496,0.048705095195681496
+2,1,Especialidad estándar,categoricas__variedad_Other,-0.13305861220584117,0.13305861220584117
+2,1,Especialidad estándar,categoricas__variedad_Pacamara,-0.07359421001896634,0.07359421001896634
+2,1,Especialidad estándar,categoricas__variedad_Pacas,-0.06592449298079878,0.06592449298079878
+2,1,Especialidad estándar,categoricas__variedad_Pache Comun,0.031978039462810824,0.031978039462810824
+2,1,Especialidad estándar,categoricas__variedad_Peaberry,0.13434348187038136,0.13434348187038136
+2,1,Especialidad estándar,categoricas__variedad_Ruiru 11,0.027217120390619992,0.027217120390619992
+2,1,Especialidad estándar,categoricas__variedad_SL14,0.03490745561515938,0.03490745561515938
+2,1,Especialidad estándar,categoricas__variedad_SL28,0.11421663143158785,0.11421663143158785
+2,1,Especialidad estándar,categoricas__variedad_SL34,-0.21277080749008054,0.21277080749008054
+2,1,Especialidad estándar,categoricas__variedad_Sulawesi,0.019948968471313017,0.019948968471313017
+2,1,Especialidad estándar,categoricas__variedad_Sumatra,-0.12433621152808177,0.12433621152808177
+2,1,Especialidad estándar,categoricas__variedad_Sumatra Lintong,-0.1461744371220521,0.1461744371220521
+2,1,Especialidad estándar,categoricas__variedad_Typica,0.12684173808998134,0.12684173808998134
+2,1,Especialidad estándar,categoricas__variedad_Yellow Bourbon,0.0981953038569078,0.0981953038569078
+2,1,Especialidad estándar,categoricas__metodo_procesamiento_Natural / Dry,-0.07379930626447537,0.07379930626447537
+2,1,Especialidad estándar,categoricas__metodo_procesamiento_Other,0.2399313611506264,0.2399313611506264
+2,1,Especialidad estándar,categoricas__metodo_procesamiento_Pulped natural / honey,0.024136117173345257,0.024136117173345257
+2,1,Especialidad estándar,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.10368073462357102,0.10368073462357102
+2,1,Especialidad estándar,categoricas__metodo_procesamiento_Washed / Wet,-0.05734447622729971,0.05734447622729971
+2,1,Especialidad estándar,categoricas__color_Blue-Green,0.0846488705020994,0.0846488705020994
+2,1,Especialidad estándar,categoricas__color_Bluish-Green,0.16070858786985137,0.16070858786985137
+2,1,Especialidad estándar,categoricas__color_Green,-0.008753027916184894,0.008753027916184894
+2,1,Especialidad estándar,numericas__altitud_metros,-0.17887229610892075,0.17887229610892075
+2,1,Especialidad estándar,numericas__humedad,0.05490871647168469,0.05490871647168469
+2,1,Especialidad estándar,numericas__defectos_categoria_1,-0.0944851402709945,0.0944851402709945
+2,1,Especialidad estándar,numericas__defectos_categoria_2,0.0021001259895461416,0.0021001259895461416
+2,2,Especialidad alta,categoricas__pais_origen_Brazil,-0.020302651064988235,0.020302651064988235
+2,2,Especialidad alta,categoricas__pais_origen_Burundi,-0.02552975493534386,0.02552975493534386
+2,2,Especialidad alta,categoricas__pais_origen_China,0.02520406928317845,0.02520406928317845
+2,2,Especialidad alta,categoricas__pais_origen_Colombia,-0.29940809266978435,0.29940809266978435
+2,2,Especialidad alta,categoricas__pais_origen_Costa Rica,0.2773891052591389,0.2773891052591389
+2,2,Especialidad alta,categoricas__pais_origen_Cote d'Ivoire,-0.00524521534435425,0.00524521534435425
+2,2,Especialidad alta,categoricas__pais_origen_Ecuador,-0.011322578095049416,0.011322578095049416
+2,2,Especialidad alta,categoricas__pais_origen_El Salvador,0.21887503246655904,0.21887503246655904
+2,2,Especialidad alta,categoricas__pais_origen_Ethiopia,0.5408241713816891,0.5408241713816891
+2,2,Especialidad alta,categoricas__pais_origen_Guatemala,-0.31330718420034503,0.31330718420034503
+2,2,Especialidad alta,categoricas__pais_origen_Haiti,-0.0982534192057802,0.0982534192057802
+2,2,Especialidad alta,categoricas__pais_origen_Honduras,-0.2752752130409838,0.2752752130409838
+2,2,Especialidad alta,categoricas__pais_origen_India,-0.14600907457755521,0.14600907457755521
+2,2,Especialidad alta,categoricas__pais_origen_Indonesia,0.004155852892172525,0.004155852892172525
+2,2,Especialidad alta,categoricas__pais_origen_Kenya,0.3932241554202667,0.3932241554202667
+2,2,Especialidad alta,categoricas__pais_origen_Laos,-0.025778412924042936,0.025778412924042936
+2,2,Especialidad alta,categoricas__pais_origen_Malawi,-0.0878968522333787,0.0878968522333787
+2,2,Especialidad alta,categoricas__pais_origen_Mauritius,-0.003271881289918367,0.003271881289918367
+2,2,Especialidad alta,categoricas__pais_origen_Mexico,-0.5653778434535287,0.5653778434535287
+2,2,Especialidad alta,categoricas__pais_origen_Myanmar,-0.05070180017159353,0.05070180017159353
+2,2,Especialidad alta,categoricas__pais_origen_Nicaragua,-0.14234882787157546,0.14234882787157546
+2,2,Especialidad alta,categoricas__pais_origen_Panama,0.20948985286680188,0.20948985286680188
+2,2,Especialidad alta,categoricas__pais_origen_Peru,0.31286728646511736,0.31286728646511736
+2,2,Especialidad alta,categoricas__pais_origen_Philippines,-0.07500851246014414,0.07500851246014414
+2,2,Especialidad alta,categoricas__pais_origen_Rwanda,-0.025023496150157542,0.025023496150157542
+2,2,Especialidad alta,categoricas__pais_origen_Taiwan,0.12517358720179184,0.12517358720179184
+2,2,Especialidad alta,"categoricas__pais_origen_Tanzania, United Republic Of",-0.20666154474726955,0.20666154474726955
+2,2,Especialidad alta,categoricas__pais_origen_Thailand,-0.06547716775773307,0.06547716775773307
+2,2,Especialidad alta,categoricas__pais_origen_Uganda,0.18738381115203795,0.18738381115203795
+2,2,Especialidad alta,categoricas__pais_origen_United States,-0.029262226068896904,0.029262226068896904
+2,2,Especialidad alta,categoricas__pais_origen_United States (Hawaii),0.4075413510245225,0.4075413510245225
+2,2,Especialidad alta,categoricas__pais_origen_United States (Puerto Rico),-0.05245420320779336,0.05245420320779336
+2,2,Especialidad alta,categoricas__pais_origen_Vietnam,-0.08602326609930394,0.08602326609930394
+2,2,Especialidad alta,categoricas__pais_origen_Zambia,-0.009129066511917472,0.009129066511917472
+2,2,Especialidad alta,categoricas__variedad_Arusha,-0.05991938885739615,0.05991938885739615
+2,2,Especialidad alta,categoricas__variedad_Blue Mountain,-0.016621535674348407,0.016621535674348407
+2,2,Especialidad alta,categoricas__variedad_Bourbon,-0.1653403334531741,0.1653403334531741
+2,2,Especialidad alta,categoricas__variedad_Catimor,0.025228739379212915,0.025228739379212915
+2,2,Especialidad alta,categoricas__variedad_Catuai,-0.4044701518654492,0.4044701518654492
+2,2,Especialidad alta,categoricas__variedad_Caturra,-0.12121053759612253,0.12121053759612253
+2,2,Especialidad alta,categoricas__variedad_Ethiopian Heirlooms,-0.011336481544419193,0.011336481544419193
+2,2,Especialidad alta,categoricas__variedad_Ethiopian Yirgacheffe,-0.09357034061252152,0.09357034061252152
+2,2,Especialidad alta,categoricas__variedad_Gesha,-0.04109913420313398,0.04109913420313398
+2,2,Especialidad alta,categoricas__variedad_Hawaiian Kona,0.44508627812581025,0.44508627812581025
+2,2,Especialidad alta,categoricas__variedad_Java,-0.05984816366450923,0.05984816366450923
+2,2,Especialidad alta,categoricas__variedad_Mandheling,0.018008885287394576,0.018008885287394576
+2,2,Especialidad alta,categoricas__variedad_Marigojipe,-0.022191893890069987,0.022191893890069987
+2,2,Especialidad alta,categoricas__variedad_Moka Peaberry,-0.14962105354717609,0.14962105354717609
+2,2,Especialidad alta,categoricas__variedad_Mundo Novo,0.05090777644540599,0.05090777644540599
+2,2,Especialidad alta,categoricas__variedad_Other,0.22583327430593236,0.22583327430593236
+2,2,Especialidad alta,categoricas__variedad_Pacamara,0.3529845872964447,0.3529845872964447
+2,2,Especialidad alta,categoricas__variedad_Pacas,-0.10315571459734013,0.10315571459734013
+2,2,Especialidad alta,categoricas__variedad_Pache Comun,-0.029262226068896904,0.029262226068896904
+2,2,Especialidad alta,categoricas__variedad_Peaberry,-0.20383809578136083,0.20383809578136083
+2,2,Especialidad alta,categoricas__variedad_Ruiru 11,-0.0010605251804139966,0.0010605251804139966
+2,2,Especialidad alta,categoricas__variedad_SL14,0.09426117891200664,0.09426117891200664
+2,2,Especialidad alta,categoricas__variedad_SL28,-0.027496665890553933,0.027496665890553933
+2,2,Especialidad alta,categoricas__variedad_SL34,0.43856077723439285,0.43856077723439285
+2,2,Especialidad alta,categoricas__variedad_Sulawesi,-0.006216929753935614,0.006216929753935614
+2,2,Especialidad alta,categoricas__variedad_Sumatra,0.19302533916002523,0.19302533916002523
+2,2,Especialidad alta,categoricas__variedad_Sumatra Lintong,0.1915927395488013,0.1915927395488013
+2,2,Especialidad alta,categoricas__variedad_Typica,-0.4547740863766647,0.4547740863766647
+2,2,Especialidad alta,categoricas__variedad_Yellow Bourbon,0.01860367419390789,0.01860367419390789
+2,2,Especialidad alta,categoricas__metodo_procesamiento_Natural / Dry,0.25393515731762273,0.25393515731762273
+2,2,Especialidad alta,categoricas__metodo_procesamiento_Other,-0.20571399763208018,0.20571399763208018
+2,2,Especialidad alta,categoricas__metodo_procesamiento_Pulped natural / honey,0.09893827917436177,0.09893827917436177
+2,2,Especialidad alta,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.28778452244015096,0.28778452244015096
+2,2,Especialidad alta,categoricas__metodo_procesamiento_Washed / Wet,-0.35188396996820515,0.35188396996820515
+2,2,Especialidad alta,categoricas__color_Blue-Green,0.13402649889365814,0.13402649889365814
+2,2,Especialidad alta,categoricas__color_Bluish-Green,-0.051674135044276794,0.051674135044276794
+2,2,Especialidad alta,categoricas__color_Green,0.0007076274824910518,0.0007076274824910518
+2,2,Especialidad alta,numericas__altitud_metros,0.7147604375011191,0.7147604375011191
+2,2,Especialidad alta,numericas__humedad,-0.30839543144506476,0.30839543144506476
+2,2,Especialidad alta,numericas__defectos_categoria_1,0.001552127424516789,0.001552127424516789
+2,2,Especialidad alta,numericas__defectos_categoria_2,-0.4323008540893966,0.4323008540893966
+3,0,No especialidad,categoricas__pais_origen_Brazil,-0.22114462807237897,0.22114462807237897
+3,0,No especialidad,categoricas__pais_origen_Burundi,-0.008610612855948281,0.008610612855948281
+3,0,No especialidad,categoricas__pais_origen_China,0.034835375951488806,0.034835375951488806
+3,0,No especialidad,categoricas__pais_origen_Colombia,-0.04775974484408756,0.04775974484408756
+3,0,No especialidad,categoricas__pais_origen_Costa Rica,-0.20020548595842472,0.20020548595842472
+3,0,No especialidad,categoricas__pais_origen_Cote d'Ivoire,0.0917184306676906,0.0917184306676906
+3,0,No especialidad,categoricas__pais_origen_Ecuador,-0.007888816929424211,0.007888816929424211
+3,0,No especialidad,categoricas__pais_origen_El Salvador,-0.18948161245804315,0.18948161245804315
+3,0,No especialidad,categoricas__pais_origen_Ethiopia,-0.35659343576866137,0.35659343576866137
+3,0,No especialidad,categoricas__pais_origen_Guatemala,0.3828437030630347,0.3828437030630347
+3,0,No especialidad,categoricas__pais_origen_Haiti,0.16019656790651218,0.16019656790651218
+3,0,No especialidad,categoricas__pais_origen_Honduras,0.22129242332147772,0.22129242332147772
+3,0,No especialidad,categoricas__pais_origen_India,0.18178058516184448,0.18178058516184448
+3,0,No especialidad,categoricas__pais_origen_Indonesia,-0.04849937729749474,0.04849937729749474
+3,0,No especialidad,categoricas__pais_origen_Kenya,-0.2968198797155341,0.2968198797155341
+3,0,No especialidad,categoricas__pais_origen_Laos,-0.0187403864833794,0.0187403864833794
+3,0,No especialidad,categoricas__pais_origen_Malawi,-0.046457488447196736,0.046457488447196736
+3,0,No especialidad,categoricas__pais_origen_Mauritius,-0.01976902613341999,0.01976902613341999
+3,0,No especialidad,categoricas__pais_origen_Mexico,0.6162672304395042,0.6162672304395042
+3,0,No especialidad,categoricas__pais_origen_Myanmar,-0.09685952398936824,0.09685952398936824
+3,0,No especialidad,categoricas__pais_origen_Nicaragua,0.24442512192956373,0.24442512192956373
+3,0,No especialidad,categoricas__pais_origen_Panama,-0.0676090004382756,0.0676090004382756
+3,0,No especialidad,categoricas__pais_origen_Peru,0.030067588769776714,0.030067588769776714
+3,0,No especialidad,categoricas__pais_origen_Philippines,0.07897957164269627,0.07897957164269627
+3,0,No especialidad,categoricas__pais_origen_Rwanda,-0.0034833454425565328,0.0034833454425565328
+3,0,No especialidad,categoricas__pais_origen_Taiwan,-0.23471541260121173,0.23471541260121173
+3,0,No especialidad,"categoricas__pais_origen_Tanzania, United Republic Of",-0.2636674891585731,0.2636674891585731
+3,0,No especialidad,categoricas__pais_origen_Thailand,0.0600561478948855,0.0600561478948855
+3,0,No especialidad,categoricas__pais_origen_Uganda,-0.2575758729290531,0.2575758729290531
+3,0,No especialidad,categoricas__pais_origen_United States,-0.0030135600258205165,0.0030135600258205165
+3,0,No especialidad,categoricas__pais_origen_United States (Hawaii),-0.020007140949212993,0.020007140949212993
+3,0,No especialidad,categoricas__pais_origen_United States (Puerto Rico),0.07259139004230562,0.07259139004230562
+3,0,No especialidad,categoricas__pais_origen_Vietnam,-0.05252395528734432,0.05252395528734432
+3,0,No especialidad,categoricas__pais_origen_Zambia,-0.01160194441545635,0.01160194441545635
+3,0,No especialidad,categoricas__variedad_Arusha,-0.06519993111083533,0.06519993111083533
+3,0,No especialidad,categoricas__variedad_Blue Mountain,-0.04519478506968513,0.04519478506968513
+3,0,No especialidad,categoricas__variedad_Bourbon,0.18016413619267996,0.18016413619267996
+3,0,No especialidad,categoricas__variedad_Catimor,-0.20710809509825193,0.20710809509825193
+3,0,No especialidad,categoricas__variedad_Catuai,0.20408835139747167,0.20408835139747167
+3,0,No especialidad,categoricas__variedad_Caturra,-0.14969607345740574,0.14969607345740574
+3,0,No especialidad,categoricas__variedad_Ethiopian Heirlooms,-0.03139496123052604,0.03139496123052604
+3,0,No especialidad,categoricas__variedad_Ethiopian Yirgacheffe,-0.029093697258281863,0.029093697258281863
+3,0,No especialidad,categoricas__variedad_Gesha,-0.10561819025481052,0.10561819025481052
+3,0,No especialidad,categoricas__variedad_Hawaiian Kona,0.023748717908285196,0.023748717908285196
+3,0,No especialidad,categoricas__variedad_Java,0.13587215252527543,0.13587215252527543
+3,0,No especialidad,categoricas__variedad_Mandheling,-0.018915716825599165,0.018915716825599165
+3,0,No especialidad,categoricas__variedad_Marigojipe,-0.005122819346396839,0.005122819346396839
+3,0,No especialidad,categoricas__variedad_Moka Peaberry,0.1700876536738164,0.1700876536738164
+3,0,No especialidad,categoricas__variedad_Mundo Novo,0.004679742476942824,0.004679742476942824
+3,0,No especialidad,categoricas__variedad_Other,0.022841867301872425,0.022841867301872425
+3,0,No especialidad,categoricas__variedad_Pacamara,-0.24878967764803794,0.24878967764803794
+3,0,No especialidad,categoricas__variedad_Pacas,0.17449869691974487,0.17449869691974487
+3,0,No especialidad,categoricas__variedad_Pache Comun,-0.0030135600258205165,0.0030135600258205165
+3,0,No especialidad,categoricas__variedad_Peaberry,0.12658265276213165,0.12658265276213165
+3,0,No especialidad,categoricas__variedad_Ruiru 11,-0.024747801376651037,0.024747801376651037
+3,0,No especialidad,categoricas__variedad_SL14,-0.1301263297198347,0.1301263297198347
+3,0,No especialidad,categoricas__variedad_SL28,-0.17373624861993126,0.17373624861993126
+3,0,No especialidad,categoricas__variedad_SL34,-0.14845464856494028,0.14845464856494028
+3,0,No especialidad,categoricas__variedad_Sulawesi,-0.0165287548630608,0.0165287548630608
+3,0,No especialidad,categoricas__variedad_Sumatra,-0.06145331194535011,0.06145331194535011
+3,0,No especialidad,categoricas__variedad_Sumatra Lintong,-0.06603686681599172,0.06603686681599172
+3,0,No especialidad,categoricas__variedad_Typica,0.32035882309926067,0.32035882309926067
+3,0,No especialidad,categoricas__variedad_Yellow Bourbon,-0.13066492843608904,0.13066492843608904
+3,0,No especialidad,categoricas__metodo_procesamiento_Natural / Dry,-0.21790245741657546,0.21790245741657546
+3,0,No especialidad,categoricas__metodo_procesamiento_Other,-0.044230431981666575,0.044230431981666575
+3,0,No especialidad,categoricas__metodo_procesamiento_Pulped natural / honey,-0.1723392258433881,0.1723392258433881
+3,0,No especialidad,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.18680836568704065,0.18680836568704065
+3,0,No especialidad,categoricas__metodo_procesamiento_Washed / Wet,0.32330687751863124,0.32330687751863124
+3,0,No especialidad,categoricas__color_Blue-Green,-0.042388287606645154,0.042388287606645154
+3,0,No especialidad,categoricas__color_Bluish-Green,-0.2819393906344135,0.2819393906344135
+3,0,No especialidad,categoricas__color_Green,0.026354074831017225,0.026354074831017225
+3,0,No especialidad,numericas__altitud_metros,-0.48220288467887523,0.48220288467887523
+3,0,No especialidad,numericas__humedad,0.20145860584363076,0.20145860584363076
+3,0,No especialidad,numericas__defectos_categoria_1,0.12415362012032516,0.12415362012032516
+3,0,No especialidad,numericas__defectos_categoria_2,0.39984567057212234,0.39984567057212234
+3,1,Especialidad estándar,categoricas__pais_origen_Brazil,0.2839133587285441,0.2839133587285441
+3,1,Especialidad estándar,categoricas__pais_origen_Burundi,0.02790707473619025,0.02790707473619025
+3,1,Especialidad estándar,categoricas__pais_origen_China,-0.06835168998697752,0.06835168998697752
+3,1,Especialidad estándar,categoricas__pais_origen_Colombia,0.3832051735865644,0.3832051735865644
+3,1,Especialidad estándar,categoricas__pais_origen_Costa Rica,-0.07123137536751024,0.07123137536751024
+3,1,Especialidad estándar,categoricas__pais_origen_Cote d'Ivoire,-0.08455988541549757,0.08455988541549757
+3,1,Especialidad estándar,categoricas__pais_origen_Ecuador,0.023335796198258457,0.023335796198258457
+3,1,Especialidad estándar,categoricas__pais_origen_El Salvador,-0.06424415780556601,0.06424415780556601
+3,1,Especialidad estándar,categoricas__pais_origen_Ethiopia,-0.2535340052030877,0.2535340052030877
+3,1,Especialidad estándar,categoricas__pais_origen_Guatemala,-0.05658554268019516,0.05658554268019516
+3,1,Especialidad estándar,categoricas__pais_origen_Haiti,-0.030983188451751218,0.030983188451751218
+3,1,Especialidad estándar,categoricas__pais_origen_Honduras,0.0401709606101048,0.0401709606101048
+3,1,Especialidad estándar,categoricas__pais_origen_India,-0.10818043364050935,0.10818043364050935
+3,1,Especialidad estándar,categoricas__pais_origen_Indonesia,0.032022412599418446,0.032022412599418446
+3,1,Especialidad estándar,categoricas__pais_origen_Kenya,-0.09827736067282918,0.09827736067282918
+3,1,Especialidad estándar,categoricas__pais_origen_Laos,0.044852936752539756,0.044852936752539756
+3,1,Especialidad estándar,categoricas__pais_origen_Malawi,0.14290477060269627,0.14290477060269627
+3,1,Especialidad estándar,categoricas__pais_origen_Mauritius,0.02275439031348867,0.02275439031348867
+3,1,Especialidad estándar,categoricas__pais_origen_Mexico,-0.03579722507083611,0.03579722507083611
+3,1,Especialidad estándar,categoricas__pais_origen_Myanmar,0.1420033420385171,0.1420033420385171
+3,1,Especialidad estándar,categoricas__pais_origen_Nicaragua,-0.21619852864359165,0.21619852864359165
+3,1,Especialidad estándar,categoricas__pais_origen_Panama,-0.1217499254264826,0.1217499254264826
+3,1,Especialidad estándar,categoricas__pais_origen_Peru,-0.30221951304841005,0.30221951304841005
+3,1,Especialidad estándar,categoricas__pais_origen_Philippines,-0.01678412210212337,0.01678412210212337
+3,1,Especialidad estándar,categoricas__pais_origen_Rwanda,0.03232562351941001,0.03232562351941001
+3,1,Especialidad estándar,categoricas__pais_origen_Taiwan,0.13827523701325015,0.13827523701325015
+3,1,Especialidad estándar,"categoricas__pais_origen_Tanzania, United Republic Of",0.4547155643716296,0.4547155643716296
+3,1,Especialidad estándar,categoricas__pais_origen_Thailand,0.015310500990496693,0.015310500990496693
+3,1,Especialidad estándar,categoricas__pais_origen_Uganda,0.025507002720042023,0.025507002720042023
+3,1,Especialidad estándar,categoricas__pais_origen_United States,0.032032359411549076,0.032032359411549076
+3,1,Especialidad estándar,categoricas__pais_origen_United States (Hawaii),-0.2898958655595601,0.2898958655595601
+3,1,Especialidad estándar,categoricas__pais_origen_United States (Puerto Rico),-0.028115615541847206,0.028115615541847206
+3,1,Especialidad estándar,categoricas__pais_origen_Vietnam,0.1400757103253827,0.1400757103253827
+3,1,Especialidad estándar,categoricas__pais_origen_Zambia,0.023153102206592738,0.023153102206592738
+3,1,Especialidad estándar,categoricas__variedad_Arusha,0.11462259332898705,0.11462259332898705
+3,1,Especialidad estándar,categoricas__variedad_Blue Mountain,0.06940799961774038,0.06940799961774038
+3,1,Especialidad estándar,categoricas__variedad_Bourbon,-0.06506557844560076,0.06506557844560076
+3,1,Especialidad estándar,categoricas__variedad_Catimor,0.1341696336130284,0.1341696336130284
+3,1,Especialidad estándar,categoricas__variedad_Catuai,0.1717365508334726,0.1717365508334726
+3,1,Especialidad estándar,categoricas__variedad_Caturra,0.2218876541894462,0.2218876541894462
+3,1,Especialidad estándar,categoricas__variedad_Ethiopian Heirlooms,0.03381213895739524,0.03381213895739524
+3,1,Especialidad estándar,categoricas__variedad_Ethiopian Yirgacheffe,-0.023116424943535042,0.023116424943535042
+3,1,Especialidad estándar,categoricas__variedad_Gesha,0.06970300947679856,0.06970300947679856
+3,1,Especialidad estándar,categoricas__variedad_Hawaiian Kona,-0.36711906397269817,0.36711906397269817
+3,1,Especialidad estándar,categoricas__variedad_Java,-0.0767491248915978,0.0767491248915978
+3,1,Especialidad estándar,categoricas__variedad_Mandheling,0.10222473778176856,0.10222473778176856
+3,1,Especialidad estándar,categoricas__variedad_Marigojipe,0.02992550690456961,0.02992550690456961
+3,1,Especialidad estándar,categoricas__variedad_Moka Peaberry,-0.09978972835616742,0.09978972835616742
+3,1,Especialidad estándar,categoricas__variedad_Mundo Novo,-0.026109731204991167,0.026109731204991167
+3,1,Especialidad estándar,categoricas__variedad_Other,-0.10857935867505264,0.10857935867505264
+3,1,Especialidad estándar,categoricas__variedad_Pacamara,-0.12567012653193094,0.12567012653193094
+3,1,Especialidad estándar,categoricas__variedad_Pacas,-0.004429509382407252,0.004429509382407252
+3,1,Especialidad estándar,categoricas__variedad_Pache Comun,0.032032359411549076,0.032032359411549076
+3,1,Especialidad estándar,categoricas__variedad_Peaberry,0.05778777889105148,0.05778777889105148
+3,1,Especialidad estándar,categoricas__variedad_Ruiru 11,0.026146149818912105,0.026146149818912105
+3,1,Especialidad estándar,categoricas__variedad_SL14,0.03664977608927126,0.03664977608927126
+3,1,Especialidad estándar,categoricas__variedad_SL28,0.08340239691897235,0.08340239691897235
+3,1,Especialidad estándar,categoricas__variedad_SL34,-0.16586379736420304,0.16586379736420304
+3,1,Especialidad estándar,categoricas__variedad_Sulawesi,0.02373780254549765,0.02373780254549765
+3,1,Especialidad estándar,categoricas__variedad_Sumatra,-0.09357490294128648,0.09357490294128648
+3,1,Especialidad estándar,categoricas__variedad_Sumatra Lintong,-0.11106712375329528,0.11106712375329528
+3,1,Especialidad estándar,categoricas__variedad_Typica,0.051033740930378206,0.051033740930378206
+3,1,Especialidad estándar,categoricas__variedad_Yellow Bourbon,0.16661152326181963,0.16661152326181963
+3,1,Especialidad estándar,categoricas__metodo_procesamiento_Natural / Dry,-0.03796129549305113,0.03796129549305113
+3,1,Especialidad estándar,categoricas__metodo_procesamiento_Other,0.20705096277618484,0.20705096277618484
+3,1,Especialidad estándar,categoricas__metodo_procesamiento_Pulped natural / honey,-0.09018188215901034,0.09018188215901034
+3,1,Especialidad estándar,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.013479716711985943,0.013479716711985943
+3,1,Especialidad estándar,categoricas__metodo_procesamiento_Washed / Wet,0.06536938027177727,0.06536938027177727
+3,1,Especialidad estándar,categoricas__color_Blue-Green,0.04455975841918398,0.04455975841918398
+3,1,Especialidad estándar,categoricas__color_Bluish-Green,0.07519021324087675,0.07519021324087675
+3,1,Especialidad estándar,categoricas__color_Green,0.038006910447828224,0.038006910447828224
+3,1,Especialidad estándar,numericas__altitud_metros,-0.19358466891752538,0.19358466891752538
+3,1,Especialidad estándar,numericas__humedad,0.04655017258854498,0.04655017258854498
+3,1,Especialidad estándar,numericas__defectos_categoria_1,-0.07961329229789135,0.07961329229789135
+3,1,Especialidad estándar,numericas__defectos_categoria_2,-0.01976058628818142,0.01976058628818142
+3,2,Especialidad alta,categoricas__pais_origen_Brazil,-0.06276873065616437,0.06276873065616437
+3,2,Especialidad alta,categoricas__pais_origen_Burundi,-0.019296461880241977,0.019296461880241977
+3,2,Especialidad alta,categoricas__pais_origen_China,0.033516314035488534,0.033516314035488534
+3,2,Especialidad alta,categoricas__pais_origen_Colombia,-0.33544542874247074,0.33544542874247074
+3,2,Especialidad alta,categoricas__pais_origen_Costa Rica,0.27143686132593053,0.27143686132593053
+3,2,Especialidad alta,categoricas__pais_origen_Cote d'Ivoire,-0.0071585452521930135,0.0071585452521930135
+3,2,Especialidad alta,categoricas__pais_origen_Ecuador,-0.015446979268834232,0.015446979268834232
+3,2,Especialidad alta,categoricas__pais_origen_El Salvador,0.2537257702636095,0.2537257702636095
+3,2,Especialidad alta,categoricas__pais_origen_Ethiopia,0.6101274409717488,0.6101274409717488
+3,2,Especialidad alta,categoricas__pais_origen_Guatemala,-0.3262581603828557,0.3262581603828557
+3,2,Especialidad alta,categoricas__pais_origen_Haiti,-0.12921337945476113,0.12921337945476113
+3,2,Especialidad alta,categoricas__pais_origen_Honduras,-0.26146338393159413,0.26146338393159413
+3,2,Especialidad alta,categoricas__pais_origen_India,-0.07360015152133505,0.07360015152133505
+3,2,Especialidad alta,categoricas__pais_origen_Indonesia,0.016476964698076503,0.016476964698076503
+3,2,Especialidad alta,categoricas__pais_origen_Kenya,0.3950972403883604,0.3950972403883604
+3,2,Especialidad alta,categoricas__pais_origen_Laos,-0.026112550269160234,0.026112550269160234
+3,2,Especialidad alta,categoricas__pais_origen_Malawi,-0.09644728215550026,0.09644728215550026
+3,2,Especialidad alta,categoricas__pais_origen_Mauritius,-0.0029853641800686595,0.0029853641800686595
+3,2,Especialidad alta,categoricas__pais_origen_Mexico,-0.5804700053686797,0.5804700053686797
+3,2,Especialidad alta,categoricas__pais_origen_Myanmar,-0.04514381804914957,0.04514381804914957
+3,2,Especialidad alta,categoricas__pais_origen_Nicaragua,-0.028226593285972566,0.028226593285972566
+3,2,Especialidad alta,categoricas__pais_origen_Panama,0.18935892586475792,0.18935892586475792
+3,2,Especialidad alta,categoricas__pais_origen_Peru,0.2721519242786359,0.2721519242786359
+3,2,Especialidad alta,categoricas__pais_origen_Philippines,-0.06219544954057254,0.06219544954057254
+3,2,Especialidad alta,categoricas__pais_origen_Rwanda,-0.028842278076853474,0.028842278076853474
+3,2,Especialidad alta,categoricas__pais_origen_Taiwan,0.09644017558795911,0.09644017558795911
+3,2,Especialidad alta,"categoricas__pais_origen_Tanzania, United Republic Of",-0.19104807521306033,0.19104807521306033
+3,2,Especialidad alta,categoricas__pais_origen_Thailand,-0.07536664888538197,0.07536664888538197
+3,2,Especialidad alta,categoricas__pais_origen_Uganda,0.2320688702090155,0.2320688702090155
+3,2,Especialidad alta,categoricas__pais_origen_United States,-0.02901879938572857,0.02901879938572857
+3,2,Especialidad alta,categoricas__pais_origen_United States (Hawaii),0.30990300650877983,0.30990300650877983
+3,2,Especialidad alta,categoricas__pais_origen_United States (Puerto Rico),-0.044475774500458067,0.044475774500458067
+3,2,Especialidad alta,categoricas__pais_origen_Vietnam,-0.08755175503803772,0.08755175503803772
+3,2,Especialidad alta,categoricas__pais_origen_Zambia,-0.011551157791136394,0.011551157791136394
+3,2,Especialidad alta,categoricas__variedad_Arusha,-0.04942266221815145,0.04942266221815145
+3,2,Especialidad alta,categoricas__variedad_Blue Mountain,-0.024213214548055587,0.024213214548055587
+3,2,Especialidad alta,categoricas__variedad_Bourbon,-0.11509855774708136,0.11509855774708136
+3,2,Especialidad alta,categoricas__variedad_Catimor,0.07293846148522465,0.07293846148522465
+3,2,Especialidad alta,categoricas__variedad_Catuai,-0.375824902230947,0.375824902230947
+3,2,Especialidad alta,categoricas__variedad_Caturra,-0.07219158073202646,0.07219158073202646
+3,2,Especialidad alta,categoricas__variedad_Ethiopian Heirlooms,-0.0024171777268691508,0.0024171777268691508
+3,2,Especialidad alta,categoricas__variedad_Ethiopian Yirgacheffe,0.05221012220181694,0.05221012220181694
+3,2,Especialidad alta,categoricas__variedad_Gesha,0.0359151807780125,0.0359151807780125
+3,2,Especialidad alta,categoricas__variedad_Hawaiian Kona,0.34337034606441585,0.34337034606441585
+3,2,Especialidad alta,categoricas__variedad_Java,-0.059123027633677536,0.059123027633677536
+3,2,Especialidad alta,categoricas__variedad_Mandheling,-0.08330902095616902,0.08330902095616902
+3,2,Especialidad alta,categoricas__variedad_Marigojipe,-0.02480268755817276,0.02480268755817276
+3,2,Especialidad alta,categoricas__variedad_Moka Peaberry,-0.07029792531764935,0.07029792531764935
+3,2,Especialidad alta,categoricas__variedad_Mundo Novo,0.021429988728048327,0.021429988728048327
+3,2,Especialidad alta,categoricas__variedad_Other,0.08573749137318099,0.08573749137318099
+3,2,Especialidad alta,categoricas__variedad_Pacamara,0.37445980417997016,0.37445980417997016
+3,2,Especialidad alta,categoricas__variedad_Pacas,-0.17006918753733868,0.17006918753733868
+3,2,Especialidad alta,categoricas__variedad_Pache Comun,-0.02901879938572857,0.02901879938572857
+3,2,Especialidad alta,categoricas__variedad_Peaberry,-0.18437043165318248,0.18437043165318248
+3,2,Especialidad alta,categoricas__variedad_Ruiru 11,-0.001398348442261068,0.001398348442261068
+3,2,Especialidad alta,categoricas__variedad_SL14,0.09347655363056571,0.09347655363056571
+3,2,Especialidad alta,categoricas__variedad_SL28,0.09033385170095985,0.09033385170095985
+3,2,Especialidad alta,categoricas__variedad_SL34,0.31431844592914226,0.31431844592914226
+3,2,Especialidad alta,categoricas__variedad_Sulawesi,-0.007209047682436853,0.007209047682436853
+3,2,Especialidad alta,categoricas__variedad_Sumatra,0.15502821488663698,0.15502821488663698
+3,2,Especialidad alta,categoricas__variedad_Sumatra Lintong,0.17710399056928813,0.17710399056928813
+3,2,Especialidad alta,categoricas__variedad_Typica,-0.3713925640296414,0.3713925640296414
+3,2,Especialidad alta,categoricas__variedad_Yellow Bourbon,-0.03594659482573006,0.03594659482573006
+3,2,Especialidad alta,categoricas__metodo_procesamiento_Natural / Dry,0.2558637529096206,0.2558637529096206
+3,2,Especialidad alta,categoricas__metodo_procesamiento_Other,-0.16282053079452263,0.16282053079452263
+3,2,Especialidad alta,categoricas__metodo_procesamiento_Pulped natural / honey,0.26252110800239814,0.26252110800239814
+3,2,Especialidad alta,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.17332864897505829,0.17332864897505829
+3,2,Especialidad alta,categoricas__metodo_procesamiento_Washed / Wet,-0.38867625779039583,0.38867625779039583
+3,2,Especialidad alta,categoricas__color_Blue-Green,-0.0021714708125399862,0.0021714708125399862
+3,2,Especialidad alta,categoricas__color_Bluish-Green,0.2067491773935464,0.2067491773935464
+3,2,Especialidad alta,categoricas__color_Green,-0.06436098527884897,0.06436098527884897
+3,2,Especialidad alta,numericas__altitud_metros,0.6757875535964154,0.6757875535964154
+3,2,Especialidad alta,numericas__humedad,-0.24800877843216287,0.24800877843216287
+3,2,Especialidad alta,numericas__defectos_categoria_1,-0.04454032782243322,0.04454032782243322
+3,2,Especialidad alta,numericas__defectos_categoria_2,-0.38008508428396304,0.38008508428396304
+4,0,No especialidad,categoricas__pais_origen_Brazil,-0.3297318194859317,0.3297318194859317
+4,0,No especialidad,categoricas__pais_origen_Burundi,-0.009881136992038115,0.009881136992038115
+4,0,No especialidad,categoricas__pais_origen_China,0.02296104937603411,0.02296104937603411
+4,0,No especialidad,categoricas__pais_origen_Colombia,-0.06260514294213848,0.06260514294213848
+4,0,No especialidad,categoricas__pais_origen_Costa Rica,-0.19618885454282936,0.19618885454282936
+4,0,No especialidad,categoricas__pais_origen_Cote d'Ivoire,0.07233702070998069,0.07233702070998069
+4,0,No especialidad,categoricas__pais_origen_Ecuador,-0.008358969087135773,0.008358969087135773
+4,0,No especialidad,categoricas__pais_origen_El Salvador,-0.1607605785633699,0.1607605785633699
+4,0,No especialidad,categoricas__pais_origen_Ethiopia,-0.3642027956182985,0.3642027956182985
+4,0,No especialidad,categoricas__pais_origen_Guatemala,0.4524982399131204,0.4524982399131204
+4,0,No especialidad,categoricas__pais_origen_Haiti,0.1579602131867202,0.1579602131867202
+4,0,No especialidad,categoricas__pais_origen_Honduras,0.24907291302172987,0.24907291302172987
+4,0,No especialidad,categoricas__pais_origen_India,0.16816740214591358,0.16816740214591358
+4,0,No especialidad,categoricas__pais_origen_Indonesia,-0.03856327981236796,0.03856327981236796
+4,0,No especialidad,categoricas__pais_origen_Kenya,-0.2972022966816427,0.2972022966816427
+4,0,No especialidad,categoricas__pais_origen_Laos,-0.02129891097481123,0.02129891097481123
+4,0,No especialidad,categoricas__pais_origen_Malawi,-0.05674960463196029,0.05674960463196029
+4,0,No especialidad,categoricas__pais_origen_Mauritius,-0.019066679381410732,0.019066679381410732
+4,0,No especialidad,categoricas__pais_origen_Mexico,0.5330557948463998,0.5330557948463998
+4,0,No especialidad,categoricas__pais_origen_Myanmar,-0.08378995969130103,0.08378995969130103
+4,0,No especialidad,categoricas__pais_origen_Nicaragua,0.30402938240407607,0.30402938240407607
+4,0,No especialidad,categoricas__pais_origen_Panama,-0.06608317728611907,0.06608317728611907
+4,0,No especialidad,categoricas__pais_origen_Peru,0.07354055956057032,0.07354055956057032
+4,0,No especialidad,categoricas__pais_origen_Philippines,0.11897073045369437,0.11897073045369437
+4,0,No especialidad,categoricas__pais_origen_Rwanda,-0.005658995123118834,0.005658995123118834
+4,0,No especialidad,categoricas__pais_origen_Taiwan,-0.17873207766945806,0.17873207766945806
+4,0,No especialidad,"categoricas__pais_origen_Tanzania, United Republic Of",-0.2623438782825952,0.2623438782825952
+4,0,No especialidad,categoricas__pais_origen_Thailand,0.05444118893009576,0.05444118893009576
+4,0,No especialidad,categoricas__pais_origen_Uganda,-0.2627479270412467,0.2627479270412467
+4,0,No especialidad,categoricas__pais_origen_United States,-0.0020607361239582123,0.0020607361239582123
+4,0,No especialidad,categoricas__pais_origen_United States (Hawaii),-0.09237856663880638,0.09237856663880638
+4,0,No especialidad,categoricas__pais_origen_United States (Puerto Rico),0.09526482324715962,0.09526482324715962
+4,0,No especialidad,categoricas__pais_origen_Vietnam,-0.052164965095962,0.052164965095962
+4,0,No especialidad,categoricas__pais_origen_Zambia,-0.015397975595578641,0.015397975595578641
+4,0,No especialidad,categoricas__variedad_Arusha,-0.06335993576142246,0.06335993576142246
+4,0,No especialidad,categoricas__variedad_Blue Mountain,0.03779957427386285,0.03779957427386285
+4,0,No especialidad,categoricas__variedad_Bourbon,0.11135686896702288,0.11135686896702288
+4,0,No especialidad,categoricas__variedad_Catimor,-0.16953020907080277,0.16953020907080277
+4,0,No especialidad,categoricas__variedad_Catuai,0.15384397523632143,0.15384397523632143
+4,0,No especialidad,categoricas__variedad_Caturra,-0.21313144924617727,0.21313144924617727
+4,0,No especialidad,categoricas__variedad_Ethiopian Heirlooms,0.12198839245197289,0.12198839245197289
+4,0,No especialidad,categoricas__variedad_Ethiopian Yirgacheffe,-0.002735693106656692,0.002735693106656692
+4,0,No especialidad,categoricas__variedad_Gesha,-0.1437267008079693,0.1437267008079693
+4,0,No especialidad,categoricas__variedad_Hawaiian Kona,-0.05718609028103989,0.05718609028103989
+4,0,No especialidad,categoricas__variedad_Java,0.11976076907126235,0.11976076907126235
+4,0,No especialidad,categoricas__variedad_Mandheling,-0.030414093534358276,0.030414093534358276
+4,0,No especialidad,categoricas__variedad_Marigojipe,-0.008704901802897267,0.008704901802897267
+4,0,No especialidad,categoricas__variedad_Moka Peaberry,-0.01210533097122282,0.01210533097122282
+4,0,No especialidad,categoricas__variedad_Mundo Novo,0.13047067593093564,0.13047067593093564
+4,0,No especialidad,categoricas__variedad_Other,-0.23798790852045854,0.23798790852045854
+4,0,No especialidad,categoricas__variedad_Pacamara,-0.24864105839393325,0.24864105839393325
+4,0,No especialidad,categoricas__variedad_Pacas,0.1603165445041224,0.1603165445041224
+4,0,No especialidad,categoricas__variedad_Pache Comun,-0.004505491673598599,0.004505491673598599
+4,0,No especialidad,categoricas__variedad_Peaberry,0.060667903695408,0.060667903695408
+4,0,No especialidad,categoricas__variedad_Ruiru 11,-0.0274718489216251,0.0274718489216251
+4,0,No especialidad,categoricas__variedad_SL14,-0.17123406352933285,0.17123406352933285
+4,0,No especialidad,categoricas__variedad_SL28,-0.11399493097959797,0.11399493097959797
+4,0,No especialidad,categoricas__variedad_SL34,-0.19486052588498615,0.19486052588498615
+4,0,No especialidad,categoricas__variedad_Sulawesi,-0.02164657097819284,0.02164657097819284
+4,0,No especialidad,categoricas__variedad_Sumatra,-0.025545177066766536,0.025545177066766536
+4,0,No especialidad,categoricas__variedad_Sumatra Lintong,-0.04794654494217909,0.04794654494217909
+4,0,No especialidad,categoricas__variedad_Typica,0.39713083445618924,0.39713083445618924
+4,0,No especialidad,categoricas__variedad_Yellow Bourbon,0.21772397741957034,0.21772397741957034
+4,0,No especialidad,categoricas__metodo_procesamiento_Natural / Dry,-0.09443392035767084,0.09443392035767084
+4,0,No especialidad,categoricas__metodo_procesamiento_Other,-0.0195644405872396,0.0195644405872396
+4,0,No especialidad,categoricas__metodo_procesamiento_Pulped natural / honey,-0.09163326448316755,0.09163326448316755
+4,0,No especialidad,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.4188939864598598,0.4188939864598598
+4,0,No especialidad,categoricas__metodo_procesamiento_Washed / Wet,0.34085660242136995,0.34085660242136995
+4,0,No especialidad,categoricas__color_Blue-Green,-0.1635939611167297,0.1635939611167297
+4,0,No especialidad,categoricas__color_Bluish-Green,-0.0792838098178244,0.0792838098178244
+4,0,No especialidad,categoricas__color_Green,-0.04079123853200196,0.04079123853200196
+4,0,No especialidad,numericas__altitud_metros,-0.41250473049117903,0.41250473049117903
+4,0,No especialidad,numericas__humedad,0.40833045474935104,0.40833045474935104
+4,0,No especialidad,numericas__defectos_categoria_1,0.11445498686098218,0.11445498686098218
+4,0,No especialidad,numericas__defectos_categoria_2,0.3940743148356899,0.3940743148356899
+4,1,Especialidad estándar,categoricas__pais_origen_Brazil,0.3527434343301306,0.3527434343301306
+4,1,Especialidad estándar,categoricas__pais_origen_Burundi,0.027232775706027976,0.027232775706027976
+4,1,Especialidad estándar,categoricas__pais_origen_China,-0.08753181344916136,0.08753181344916136
+4,1,Especialidad estándar,categoricas__pais_origen_Colombia,0.29576036230588093,0.29576036230588093
+4,1,Especialidad estándar,categoricas__pais_origen_Costa Rica,-0.06783286506579647,0.06783286506579647
+4,1,Especialidad estándar,categoricas__pais_origen_Cote d'Ivoire,-0.06660960186914834,0.06660960186914834
+4,1,Especialidad estándar,categoricas__pais_origen_Ecuador,0.023128511498707774,0.023128511498707774
+4,1,Especialidad estándar,categoricas__pais_origen_El Salvador,-0.07537671819919624,0.07537671819919624
+4,1,Especialidad estándar,categoricas__pais_origen_Ethiopia,-0.26216221335625245,0.26216221335625245
+4,1,Especialidad estándar,categoricas__pais_origen_Guatemala,-0.07278410832357268,0.07278410832357268
+4,1,Especialidad estándar,categoricas__pais_origen_Haiti,-0.02944219547197272,0.02944219547197272
+4,1,Especialidad estándar,categoricas__pais_origen_Honduras,0.04913936811465434,0.04913936811465434
+4,1,Especialidad estándar,categoricas__pais_origen_India,-0.10679524377765824,0.10679524377765824
+4,1,Especialidad estándar,categoricas__pais_origen_Indonesia,0.026627769381587073,0.026627769381587073
+4,1,Especialidad estándar,categoricas__pais_origen_Kenya,-0.07718523197319911,0.07718523197319911
+4,1,Especialidad estándar,categoricas__pais_origen_Laos,0.04741406338784579,0.04741406338784579
+4,1,Especialidad estándar,categoricas__pais_origen_Malawi,0.15178173613758486,0.15178173613758486
+4,1,Especialidad estándar,categoricas__pais_origen_Mauritius,0.022288111664512947,0.022288111664512947
+4,1,Especialidad estándar,categoricas__pais_origen_Mexico,-0.04165891954245235,0.04165891954245235
+4,1,Especialidad estándar,categoricas__pais_origen_Myanmar,0.13923059918791206,0.13923059918791206
+4,1,Especialidad estándar,categoricas__pais_origen_Nicaragua,-0.18941831529272057,0.18941831529272057
+4,1,Especialidad estándar,categoricas__pais_origen_Panama,-0.12219875719844069,0.12219875719844069
+4,1,Especialidad estándar,categoricas__pais_origen_Peru,-0.24900153389451896,0.24900153389451896
+4,1,Especialidad estándar,categoricas__pais_origen_Philippines,-0.039425786694595885,0.039425786694595885
+4,1,Especialidad estándar,categoricas__pais_origen_Rwanda,0.0306794355017979,0.0306794355017979
+4,1,Especialidad estándar,categoricas__pais_origen_Taiwan,0.09130904697503676,0.09130904697503676
+4,1,Especialidad estándar,"categoricas__pais_origen_Tanzania, United Republic Of",0.4806630110329792,0.4806630110329792
+4,1,Especialidad estándar,categoricas__pais_origen_Thailand,0.012949993976045814,0.012949993976045814
+4,1,Especialidad estándar,categoricas__pais_origen_Uganda,0.05198654522131962,0.05198654522131962
+4,1,Especialidad estándar,categoricas__pais_origen_United States,0.03315636814163381,0.03315636814163381
+4,1,Especialidad estándar,categoricas__pais_origen_United States (Hawaii),-0.27200052649388906,0.27200052649388906
+4,1,Especialidad estándar,categoricas__pais_origen_United States (Puerto Rico),-0.033049120087981484,0.033049120087981484
+4,1,Especialidad estándar,categoricas__pais_origen_Vietnam,0.15115776561881356,0.15115776561881356
+4,1,Especialidad estándar,categoricas__pais_origen_Zambia,0.023773250855808864,0.023773250855808864
+4,1,Especialidad estándar,categoricas__variedad_Arusha,0.14825304563720312,0.14825304563720312
+4,1,Especialidad estándar,categoricas__variedad_Blue Mountain,-0.015454190580814903,0.015454190580814903
+4,1,Especialidad estándar,categoricas__variedad_Bourbon,0.01857300238133059,0.01857300238133059
+4,1,Especialidad estándar,categoricas__variedad_Catimor,0.13477603366496832,0.13477603366496832
+4,1,Especialidad estándar,categoricas__variedad_Catuai,0.19079391366273554,0.19079391366273554
+4,1,Especialidad estándar,categoricas__variedad_Caturra,0.2706161252354805,0.2706161252354805
+4,1,Especialidad estándar,categoricas__variedad_Ethiopian Heirlooms,-0.006167155372533426,0.006167155372533426
+4,1,Especialidad estándar,categoricas__variedad_Ethiopian Yirgacheffe,0.03593233715351543,0.03593233715351543
+4,1,Especialidad estándar,categoricas__variedad_Gesha,0.002945272987486987,0.002945272987486987
+4,1,Especialidad estándar,categoricas__variedad_Hawaiian Kona,-0.3524091081741092,0.3524091081741092
+4,1,Especialidad estándar,categoricas__variedad_Java,-0.06631510518981988,0.06631510518981988
+4,1,Especialidad estándar,categoricas__variedad_Mandheling,0.023703640550287525,0.023703640550287525
+4,1,Especialidad estándar,categoricas__variedad_Marigojipe,0.028542745895655704,0.028542745895655704
+4,1,Especialidad estándar,categoricas__variedad_Moka Peaberry,0.01734385057298533,0.01734385057298533
+4,1,Especialidad estándar,categoricas__variedad_Mundo Novo,-0.11738218278262752,0.11738218278262752
+4,1,Especialidad estándar,categoricas__variedad_Other,-0.02429443054424683,0.02429443054424683
+4,1,Especialidad estándar,categoricas__variedad_Pacamara,-0.126657955987796,0.126657955987796
+4,1,Especialidad estándar,categoricas__variedad_Pacas,-0.009761719196350792,0.009761719196350792
+4,1,Especialidad estándar,categoricas__variedad_Pache Comun,0.06073301001233238,0.06073301001233238
+4,1,Especialidad estándar,categoricas__variedad_Peaberry,0.09466093293057007,0.09466093293057007
+4,1,Especialidad estándar,categoricas__variedad_Ruiru 11,0.028667178502592264,0.028667178502592264
+4,1,Especialidad estándar,categoricas__variedad_SL14,-0.03155304624041081,0.03155304624041081
+4,1,Especialidad estándar,categoricas__variedad_SL28,0.10447331887693113,0.10447331887693113
+4,1,Especialidad estándar,categoricas__variedad_SL34,-0.19016107851536168,0.19016107851536168
+4,1,Especialidad estándar,categoricas__variedad_Sulawesi,0.0463661803380014,0.0463661803380014
+4,1,Especialidad estándar,categoricas__variedad_Sumatra,-0.06903089196134385,0.06903089196134385
+4,1,Especialidad estándar,categoricas__variedad_Sumatra Lintong,-0.1507240582624395,0.1507240582624395
+4,1,Especialidad estándar,categoricas__variedad_Typica,0.21175653635653413,0.21175653635653413
+4,1,Especialidad estándar,categoricas__variedad_Yellow Bourbon,-0.039677003603049606,0.039677003603049606
+4,1,Especialidad estándar,categoricas__metodo_procesamiento_Natural / Dry,-0.1469918659195421,0.1469918659195421
+4,1,Especialidad estándar,categoricas__metodo_procesamiento_Other,0.2627167257008807,0.2627167257008807
+4,1,Especialidad estándar,categoricas__metodo_procesamiento_Pulped natural / honey,0.09549155119546114,0.09549155119546114
+4,1,Especialidad estándar,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.08504334804778077,0.08504334804778077
+4,1,Especialidad estándar,categoricas__metodo_procesamiento_Washed / Wet,-0.07771056067686904,0.07771056067686904
+4,1,Especialidad estándar,categoricas__color_Blue-Green,0.07544210084187132,0.07544210084187132
+4,1,Especialidad estándar,categoricas__color_Bluish-Green,0.0449056416247824,0.0449056416247824
+4,1,Especialidad estándar,categoricas__color_Green,0.09820145588105979,0.09820145588105979
+4,1,Especialidad estándar,numericas__altitud_metros,-0.17486956840458717,0.17486956840458717
+4,1,Especialidad estándar,numericas__humedad,-0.002557460432871128,0.002557460432871128
+4,1,Especialidad estándar,numericas__defectos_categoria_1,-0.08113360495520186,0.08113360495520186
+4,1,Especialidad estándar,numericas__defectos_categoria_2,-0.03145261710410768,0.03145261710410768
+4,2,Especialidad alta,categoricas__pais_origen_Brazil,-0.023011614844196032,0.023011614844196032
+4,2,Especialidad alta,categoricas__pais_origen_Burundi,-0.017351638713989856,0.017351638713989856
+4,2,Especialidad alta,categoricas__pais_origen_China,0.06457076407312706,0.06457076407312706
+4,2,Especialidad alta,categoricas__pais_origen_Colombia,-0.23315521936374223,0.23315521936374223
+4,2,Especialidad alta,categoricas__pais_origen_Costa Rica,0.2640217196086256,0.2640217196086256
+4,2,Especialidad alta,categoricas__pais_origen_Cote d'Ivoire,-0.005727418840832321,0.005727418840832321
+4,2,Especialidad alta,categoricas__pais_origen_Ecuador,-0.014769542411571997,0.014769542411571997
+4,2,Especialidad alta,categoricas__pais_origen_El Salvador,0.2361372967625668,0.2361372967625668
+4,2,Especialidad alta,categoricas__pais_origen_Ethiopia,0.6263650089745474,0.6263650089745474
+4,2,Especialidad alta,categoricas__pais_origen_Guatemala,-0.3797141315895582,0.3797141315895582
+4,2,Especialidad alta,categoricas__pais_origen_Haiti,-0.12851801771474716,0.12851801771474716
+4,2,Especialidad alta,categoricas__pais_origen_Honduras,-0.2982122811363878,0.2982122811363878
+4,2,Especialidad alta,categoricas__pais_origen_India,-0.061372158368255304,0.061372158368255304
+4,2,Especialidad alta,categoricas__pais_origen_Indonesia,0.011935510430781233,0.011935510430781233
+4,2,Especialidad alta,categoricas__pais_origen_Kenya,0.3743875286548376,0.3743875286548376
+4,2,Especialidad alta,categoricas__pais_origen_Laos,-0.026115152413034446,0.026115152413034446
+4,2,Especialidad alta,categoricas__pais_origen_Malawi,-0.09503213150562488,0.09503213150562488
+4,2,Especialidad alta,categoricas__pais_origen_Mauritius,-0.0032214322831022207,0.0032214322831022207
+4,2,Especialidad alta,categoricas__pais_origen_Mexico,-0.49139687530395937,0.49139687530395937
+4,2,Especialidad alta,categoricas__pais_origen_Myanmar,-0.05544063949661215,0.05544063949661215
+4,2,Especialidad alta,categoricas__pais_origen_Nicaragua,-0.11461106711135989,0.11461106711135989
+4,2,Especialidad alta,categoricas__pais_origen_Panama,0.18828193448456013,0.18828193448456013
+4,2,Especialidad alta,categoricas__pais_origen_Peru,0.1754609743339497,0.1754609743339497
+4,2,Especialidad alta,categoricas__pais_origen_Philippines,-0.07954494375909815,0.07954494375909815
+4,2,Especialidad alta,categoricas__pais_origen_Rwanda,-0.025020440378679062,0.025020440378679062
+4,2,Especialidad alta,categoricas__pais_origen_Taiwan,0.08742303069442006,0.08742303069442006
+4,2,Especialidad alta,"categoricas__pais_origen_Tanzania, United Republic Of",-0.21831913275038345,0.21831913275038345
+4,2,Especialidad alta,categoricas__pais_origen_Thailand,-0.06739118290614173,0.06739118290614173
+4,2,Especialidad alta,categoricas__pais_origen_Uganda,0.21076138181992427,0.21076138181992427
+4,2,Especialidad alta,categoricas__pais_origen_United States,-0.03109563201767559,0.03109563201767559
+4,2,Especialidad alta,categoricas__pais_origen_United States (Hawaii),0.3643790931327048,0.3643790931327048
+4,2,Especialidad alta,categoricas__pais_origen_United States (Puerto Rico),-0.06221570315917811,0.06221570315917811
+4,2,Especialidad alta,categoricas__pais_origen_Vietnam,-0.09899280052285159,0.09899280052285159
+4,2,Especialidad alta,categoricas__pais_origen_Zambia,-0.008375275260230212,0.008375275260230212
+4,2,Especialidad alta,categoricas__variedad_Arusha,-0.08489310987578225,0.08489310987578225
+4,2,Especialidad alta,categoricas__variedad_Blue Mountain,-0.022345383693047897,0.022345383693047897
+4,2,Especialidad alta,categoricas__variedad_Bourbon,-0.12992987134836212,0.12992987134836212
+4,2,Especialidad alta,categoricas__variedad_Catimor,0.03475417540583246,0.03475417540583246
+4,2,Especialidad alta,categoricas__variedad_Catuai,-0.34463788889905606,0.34463788889905606
+4,2,Especialidad alta,categoricas__variedad_Caturra,-0.05748467598931257,0.05748467598931257
+4,2,Especialidad alta,categoricas__variedad_Ethiopian Heirlooms,-0.11582123707943967,0.11582123707943967
+4,2,Especialidad alta,categoricas__variedad_Ethiopian Yirgacheffe,-0.03319664404685874,0.03319664404685874
+4,2,Especialidad alta,categoricas__variedad_Gesha,0.140781427820483,0.140781427820483
+4,2,Especialidad alta,categoricas__variedad_Hawaiian Kona,0.40959519845516845,0.40959519845516845
+4,2,Especialidad alta,categoricas__variedad_Java,-0.0534456638814426,0.0534456638814426
+4,2,Especialidad alta,categoricas__variedad_Mandheling,0.00671045298407075,0.00671045298407075
+4,2,Especialidad alta,categoricas__variedad_Marigojipe,-0.019837844092758444,0.019837844092758444
+4,2,Especialidad alta,categoricas__variedad_Moka Peaberry,-0.005238519601762505,0.005238519601762505
+4,2,Especialidad alta,categoricas__variedad_Mundo Novo,-0.01308849314830756,0.01308849314830756
+4,2,Especialidad alta,categoricas__variedad_Other,0.26228233906470827,0.26228233906470827
+4,2,Especialidad alta,categoricas__variedad_Pacamara,0.3752990143817251,0.3752990143817251
+4,2,Especialidad alta,categoricas__variedad_Pacas,-0.15055482530777306,0.15055482530777306
+4,2,Especialidad alta,categoricas__variedad_Pache Comun,-0.056227518338734093,0.056227518338734093
+4,2,Especialidad alta,categoricas__variedad_Peaberry,-0.15532883662597743,0.15532883662597743
+4,2,Especialidad alta,categoricas__variedad_Ruiru 11,-0.0011953295809671645,0.0011953295809671645
+4,2,Especialidad alta,categoricas__variedad_SL14,0.20278710976974473,0.20278710976974473
+4,2,Especialidad alta,categoricas__variedad_SL28,0.009521612102666789,0.009521612102666789
+4,2,Especialidad alta,categoricas__variedad_SL34,0.38502160440034644,0.38502160440034644
+4,2,Especialidad alta,categoricas__variedad_Sulawesi,-0.024719609359808572,0.024719609359808572
+4,2,Especialidad alta,categoricas__variedad_Sumatra,0.09457606902810986,0.09457606902810986
+4,2,Especialidad alta,categoricas__variedad_Sumatra Lintong,0.19867060320461866,0.19867060320461866
+4,2,Especialidad alta,categoricas__variedad_Typica,-0.6088873708127294,0.6088873708127294
+4,2,Especialidad alta,categoricas__variedad_Yellow Bourbon,-0.17804697381651796,0.17804697381651796
+4,2,Especialidad alta,categoricas__metodo_procesamiento_Natural / Dry,0.24142578627721545,0.24142578627721545
+4,2,Especialidad alta,categoricas__metodo_procesamiento_Other,-0.24315228511364345,0.24315228511364345
+4,2,Especialidad alta,categoricas__metodo_procesamiento_Pulped natural / honey,-0.0038582867122942846,0.0038582867122942846
+4,2,Especialidad alta,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.33385063841208285,0.33385063841208285
+4,2,Especialidad alta,categoricas__metodo_procesamiento_Washed / Wet,-0.2631460417445074,0.2631460417445074
+4,2,Especialidad alta,categoricas__color_Blue-Green,0.0881518602748522,0.0881518602748522
+4,2,Especialidad alta,categoricas__color_Bluish-Green,0.03437816819304358,0.03437816819304358
+4,2,Especialidad alta,categoricas__color_Green,-0.05741021734906262,0.05741021734906262
+4,2,Especialidad alta,numericas__altitud_metros,0.5873742988958608,0.5873742988958608
+4,2,Especialidad alta,numericas__humedad,-0.4057729943165491,0.4057729943165491
+4,2,Especialidad alta,numericas__defectos_categoria_1,-0.03332138190578853,0.03332138190578853
+4,2,Especialidad alta,numericas__defectos_categoria_2,-0.36262169773157643,0.36262169773157643
+5,0,No especialidad,categoricas__pais_origen_Brazil,-0.33139470369568536,0.33139470369568536
+5,0,No especialidad,categoricas__pais_origen_Burundi,-0.005454906567114472,0.005454906567114472
+5,0,No especialidad,categoricas__pais_origen_China,0.03660247281839888,0.03660247281839888
+5,0,No especialidad,categoricas__pais_origen_Colombia,0.041159369442720854,0.041159369442720854
+5,0,No especialidad,categoricas__pais_origen_Costa Rica,-0.2062001538053076,0.2062001538053076
+5,0,No especialidad,categoricas__pais_origen_Cote d'Ivoire,0.07583120025508705,0.07583120025508705
+5,0,No especialidad,categoricas__pais_origen_Ecuador,-0.011319205988591576,0.011319205988591576
+5,0,No especialidad,categoricas__pais_origen_El Salvador,-0.2111822126577573,0.2111822126577573
+5,0,No especialidad,categoricas__pais_origen_Ethiopia,-0.3055346537896927,0.3055346537896927
+5,0,No especialidad,categoricas__pais_origen_Guatemala,0.35997039226013516,0.35997039226013516
+5,0,No especialidad,categoricas__pais_origen_Haiti,0.14378420265746378,0.14378420265746378
+5,0,No especialidad,categoricas__pais_origen_Honduras,0.22326621246026523,0.22326621246026523
+5,0,No especialidad,categoricas__pais_origen_India,0.18506130976499605,0.18506130976499605
+5,0,No especialidad,categoricas__pais_origen_Indonesia,-0.02246002307954877,0.02246002307954877
+5,0,No especialidad,categoricas__pais_origen_Kenya,-0.3065478237810402,0.3065478237810402
+5,0,No especialidad,categoricas__pais_origen_Laos,-0.021691981807251005,0.021691981807251005
+5,0,No especialidad,categoricas__pais_origen_Malawi,-0.049503353889640216,0.049503353889640216
+5,0,No especialidad,categoricas__pais_origen_Mauritius,-0.025319782743437116,0.025319782743437116
+5,0,No especialidad,categoricas__pais_origen_Mexico,0.6011820630119401,0.6011820630119401
+5,0,No especialidad,categoricas__pais_origen_Myanmar,-0.09526537154013612,0.09526537154013612
+5,0,No especialidad,categoricas__pais_origen_Nicaragua,0.32428506014189173,0.32428506014189173
+5,0,No especialidad,categoricas__pais_origen_Panama,-0.0682712272396349,0.0682712272396349
+5,0,No especialidad,categoricas__pais_origen_Peru,-0.10497133084572986,0.10497133084572986
+5,0,No especialidad,categoricas__pais_origen_Philippines,0.08161139717590565,0.08161139717590565
+5,0,No especialidad,categoricas__pais_origen_Rwanda,-0.005248273633457316,0.005248273633457316
+5,0,No especialidad,categoricas__pais_origen_Taiwan,-0.23460300559670375,0.23460300559670375
+5,0,No especialidad,"categoricas__pais_origen_Tanzania, United Republic Of",-0.23943413548245077,0.23943413548245077
+5,0,No especialidad,categoricas__pais_origen_Thailand,0.060699380351710734,0.060699380351710734
+5,0,No especialidad,categoricas__pais_origen_Uganda,-0.23763897613188792,0.23763897613188792
+5,0,No especialidad,categoricas__pais_origen_United States,-0.00035525662358717303,0.00035525662358717303
+5,0,No especialidad,categoricas__pais_origen_United States (Hawaii),0.044428547333639275,0.044428547333639275
+5,0,No especialidad,categoricas__pais_origen_United States (Puerto Rico),0.08316862132418389,0.08316862132418389
+5,0,No especialidad,categoricas__pais_origen_Vietnam,-0.0508333033488768,0.0508333033488768
+5,0,No especialidad,categoricas__pais_origen_Zambia,-0.011458630989687212,0.011458630989687212
+5,0,No especialidad,categoricas__variedad_Arusha,-0.05789203124293488,0.05789203124293488
+5,0,No especialidad,categoricas__variedad_Blue Mountain,-0.05597992771960407,0.05597992771960407
+5,0,No especialidad,categoricas__variedad_Bourbon,0.22065849385124064,0.22065849385124064
+5,0,No especialidad,categoricas__variedad_Catimor,-0.1956833138149462,0.1956833138149462
+5,0,No especialidad,categoricas__variedad_Catuai,0.2610386204227858,0.2610386204227858
+5,0,No especialidad,categoricas__variedad_Caturra,-0.23351202981204885,0.23351202981204885
+5,0,No especialidad,categoricas__variedad_Ethiopian Heirlooms,-0.018053669236889093,0.018053669236889093
+5,0,No especialidad,categoricas__variedad_Ethiopian Yirgacheffe,-0.037114724478068246,0.037114724478068246
+5,0,No especialidad,categoricas__variedad_Gesha,-0.1112229745152807,0.1112229745152807
+5,0,No especialidad,categoricas__variedad_Hawaiian Kona,0.0739161024799484,0.0739161024799484
+5,0,No especialidad,categoricas__variedad_Java,0.11147354656814468,0.11147354656814468
+5,0,No especialidad,categoricas__variedad_Mandheling,-0.02942559767269851,0.02942559767269851
+5,0,No especialidad,categoricas__variedad_Marigojipe,-0.006944681760023893,0.006944681760023893
+5,0,No especialidad,categoricas__variedad_Moka Peaberry,-0.01239013791073384,0.01239013791073384
+5,0,No especialidad,categoricas__variedad_Mundo Novo,0.004099135000457132,0.004099135000457132
+5,0,No especialidad,categoricas__variedad_Other,-0.1354172079775997,0.1354172079775997
+5,0,No especialidad,categoricas__variedad_Pacamara,-0.18525802299168667,0.18525802299168667
+5,0,No especialidad,categoricas__variedad_Pacas,0.1797579986901659,0.1797579986901659
+5,0,No especialidad,categoricas__variedad_Pache Comun,-0.00035525662358717303,0.00035525662358717303
+5,0,No especialidad,categoricas__variedad_Peaberry,0.11430217149391422,0.11430217149391422
+5,0,No especialidad,categoricas__variedad_Ruiru 11,-0.025976381659129633,0.025976381659129633
+5,0,No especialidad,categoricas__variedad_SL14,-0.13323833098653104,0.13323833098653104
+5,0,No especialidad,categoricas__variedad_SL28,-0.15498981137011308,0.15498981137011308
+5,0,No especialidad,categoricas__variedad_SL34,-0.15935162986562357,0.15935162986562357
+5,0,No especialidad,categoricas__variedad_Sulawesi,-0.017509408228686896,0.017509408228686896
+5,0,No especialidad,categoricas__variedad_Sumatra,-0.061732689767898793,0.061732689767898793
+5,0,No especialidad,categoricas__variedad_Sumatra Lintong,-0.043853423088237226,0.043853423088237226
+5,0,No especialidad,categoricas__variedad_Typica,0.35988848280552244,0.35988848280552244
+5,0,No especialidad,categoricas__variedad_Yellow Bourbon,0.06712861517129273,0.06712861517129273
+5,0,No especialidad,categoricas__metodo_procesamiento_Natural / Dry,-0.10395465474217598,0.10395465474217598
+5,0,No especialidad,categoricas__metodo_procesamiento_Other,-0.09426443266252145,0.09426443266252145
+5,0,No especialidad,categoricas__metodo_procesamiento_Pulped natural / honey,-0.1435010044705842,0.1435010044705842
+5,0,No especialidad,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,-0.3794649283895265,0.3794649283895265
+5,0,No especialidad,categoricas__metodo_procesamiento_Washed / Wet,0.43754693602596867,0.43754693602596867
+5,0,No especialidad,categoricas__color_Blue-Green,-0.05829538515595545,0.05829538515595545
+5,0,No especialidad,categoricas__color_Bluish-Green,-0.10339817340604233,0.10339817340604233
+5,0,No especialidad,categoricas__color_Green,-0.1219445256768613,0.1219445256768613
+5,0,No especialidad,numericas__altitud_metros,-0.46612273123357795,0.46612273123357795
+5,0,No especialidad,numericas__humedad,0.2551912143948813,0.2551912143948813
+5,0,No especialidad,numericas__defectos_categoria_1,0.12753771855403692,0.12753771855403692
+5,0,No especialidad,numericas__defectos_categoria_2,0.43973300679809235,0.43973300679809235
+5,1,Especialidad estándar,categoricas__pais_origen_Brazil,0.3721662973044799,0.3721662973044799
+5,1,Especialidad estándar,categoricas__pais_origen_Burundi,0.02833016595943117,0.02833016595943117
+5,1,Especialidad estándar,categoricas__pais_origen_China,-0.07653308946695396,0.07653308946695396
+5,1,Especialidad estándar,categoricas__pais_origen_Colombia,0.26036100320193456,0.26036100320193456
+5,1,Especialidad estándar,categoricas__pais_origen_Costa Rica,-0.04643079628398414,0.04643079628398414
+5,1,Especialidad estándar,categoricas__pais_origen_Cote d'Ivoire,-0.07097419251457251,0.07097419251457251
+5,1,Especialidad estándar,categoricas__pais_origen_Ecuador,0.02521013097440696,0.02521013097440696
+5,1,Especialidad estándar,categoricas__pais_origen_El Salvador,-0.06994790715807177,0.06994790715807177
+5,1,Especialidad estándar,categoricas__pais_origen_Ethiopia,-0.26460230274464475,0.26460230274464475
+5,1,Especialidad estándar,categoricas__pais_origen_Guatemala,-0.05955643349103954,0.05955643349103954
+5,1,Especialidad estándar,categoricas__pais_origen_Haiti,-0.03820098299758905,0.03820098299758905
+5,1,Especialidad estándar,categoricas__pais_origen_Honduras,0.059037011027504256,0.059037011027504256
+5,1,Especialidad estándar,categoricas__pais_origen_India,-0.09492933030304927,0.09492933030304927
+5,1,Especialidad estándar,categoricas__pais_origen_Indonesia,0.038275546389005696,0.038275546389005696
+5,1,Especialidad estándar,categoricas__pais_origen_Kenya,-0.09551540453551574,0.09551540453551574
+5,1,Especialidad estándar,categoricas__pais_origen_Laos,0.04547288447927084,0.04547288447927084
+5,1,Especialidad estándar,categoricas__pais_origen_Malawi,0.14466234910576045,0.14466234910576045
+5,1,Especialidad estándar,categoricas__pais_origen_Mauritius,0.02589650803198883,0.02589650803198883
+5,1,Especialidad estándar,categoricas__pais_origen_Mexico,-0.08220281808813854,0.08220281808813854
+5,1,Especialidad estándar,categoricas__pais_origen_Myanmar,0.1438841911696136,0.1438841911696136
+5,1,Especialidad estándar,categoricas__pais_origen_Nicaragua,-0.21626349818029733,0.21626349818029733
+5,1,Especialidad estándar,categoricas__pais_origen_Panama,-0.1180544288181377,0.1180544288181377
+5,1,Especialidad estándar,categoricas__pais_origen_Peru,-0.3423073143887425,0.3423073143887425
+5,1,Especialidad estándar,categoricas__pais_origen_Philippines,-0.014392157032968212,0.014392157032968212
+5,1,Especialidad estándar,categoricas__pais_origen_Rwanda,0.03203508525085314,0.03203508525085314
+5,1,Especialidad estándar,categoricas__pais_origen_Taiwan,0.08313854856507671,0.08313854856507671
+5,1,Especialidad estándar,"categoricas__pais_origen_Tanzania, United Republic Of",0.4933851274803632,0.4933851274803632
+5,1,Especialidad estándar,categoricas__pais_origen_Thailand,0.012970487843914311,0.012970487843914311
+5,1,Especialidad estándar,categoricas__pais_origen_Uganda,0.05256578169048999,0.05256578169048999
+5,1,Especialidad estándar,categoricas__pais_origen_United States,0.03924220364700399,0.03924220364700399
+5,1,Especialidad estándar,categoricas__pais_origen_United States (Hawaii),-0.21819974675983309,0.21819974675983309
+5,1,Especialidad estándar,categoricas__pais_origen_United States (Puerto Rico),-0.039165294997470235,0.039165294997470235
+5,1,Especialidad estándar,categoricas__pais_origen_Vietnam,0.1443806986798829,0.1443806986798829
+5,1,Especialidad estándar,categoricas__pais_origen_Zambia,0.023430070196511027,0.023430070196511027
+5,1,Especialidad estándar,categoricas__variedad_Arusha,0.12231658378054712,0.12231658378054712
+5,1,Especialidad estándar,categoricas__variedad_Blue Mountain,0.07550058028482186,0.07550058028482186
+5,1,Especialidad estándar,categoricas__variedad_Bourbon,-0.07469945520989646,0.07469945520989646
+5,1,Especialidad estándar,categoricas__variedad_Catimor,0.11825891252363428,0.11825891252363428
+5,1,Especialidad estándar,categoricas__variedad_Catuai,0.015980094633943374,0.015980094633943374
+5,1,Especialidad estándar,categoricas__variedad_Caturra,0.28029956158435415,0.28029956158435415
+5,1,Especialidad estándar,categoricas__variedad_Ethiopian Heirlooms,0.03312472865852325,0.03312472865852325
+5,1,Especialidad estándar,categoricas__variedad_Ethiopian Yirgacheffe,0.016268268158450457,0.016268268158450457
+5,1,Especialidad estándar,categoricas__variedad_Gesha,0.05490451897424869,0.05490451897424869
+5,1,Especialidad estándar,categoricas__variedad_Hawaiian Kona,-0.3032721522560732,0.3032721522560732
+5,1,Especialidad estándar,categoricas__variedad_Java,-0.049662172568244733,0.049662172568244733
+5,1,Especialidad estándar,categoricas__variedad_Mandheling,0.1143317826885731,0.1143317826885731
+5,1,Especialidad estándar,categoricas__variedad_Marigojipe,0.030368649195038747,0.030368649195038747
+5,1,Especialidad estándar,categoricas__variedad_Moka Peaberry,0.01656282473699454,0.01656282473699454
+5,1,Especialidad estándar,categoricas__variedad_Mundo Novo,-0.0480534356616749,0.0480534356616749
+5,1,Especialidad estándar,categoricas__variedad_Other,-0.0031850985272961576,0.0031850985272961576
+5,1,Especialidad estándar,categoricas__variedad_Pacamara,-0.11388773977357554,0.11388773977357554
+5,1,Especialidad estándar,categoricas__variedad_Pacas,-0.023211395105099814,0.023211395105099814
+5,1,Especialidad estándar,categoricas__variedad_Pache Comun,0.03924220364700399,0.03924220364700399
+5,1,Especialidad estándar,categoricas__variedad_Peaberry,0.033431941950914666,0.033431941950914666
+5,1,Especialidad estándar,categoricas__variedad_Ruiru 11,0.026902439657587138,0.026902439657587138
+5,1,Especialidad estándar,categoricas__variedad_SL14,-0.012765681819060822,0.012765681819060822
+5,1,Especialidad estándar,categoricas__variedad_SL28,0.04151335811202851,0.04151335811202851
+5,1,Especialidad estándar,categoricas__variedad_SL34,-0.14682173420712633,0.14682173420712633
+5,1,Especialidad estándar,categoricas__variedad_Sulawesi,0.023963626867933525,0.023963626867933525
+5,1,Especialidad estándar,categoricas__variedad_Sumatra,-0.1627619352696807,0.1627619352696807
+5,1,Especialidad estándar,categoricas__variedad_Sumatra Lintong,-0.14955052275277783,0.14955052275277783
+5,1,Especialidad estándar,categoricas__variedad_Typica,0.2100228781436286,0.2100228781436286
+5,1,Especialidad estándar,categoricas__variedad_Yellow Bourbon,0.012046762788747894,0.012046762788747894
+5,1,Especialidad estándar,categoricas__metodo_procesamiento_Natural / Dry,-0.1484384636002013,0.1484384636002013
+5,1,Especialidad estándar,categoricas__metodo_procesamiento_Other,0.14372608569392156,0.14372608569392156
+5,1,Especialidad estándar,categoricas__metodo_procesamiento_Pulped natural / honey,0.08596774691520949,0.08596774691520949
+5,1,Especialidad estándar,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.1011190631810454,0.1011190631810454
+5,1,Especialidad estándar,categoricas__metodo_procesamiento_Washed / Wet,-0.005206038953506946,0.005206038953506946
+5,1,Especialidad estándar,categoricas__color_Blue-Green,0.054981368470258696,0.054981368470258696
+5,1,Especialidad estándar,categoricas__color_Bluish-Green,0.02478960027845264,0.02478960027845264
+5,1,Especialidad estándar,categoricas__color_Green,0.09739742448776195,0.09739742448776195
+5,1,Especialidad estándar,numericas__altitud_metros,-0.16483615200420668,0.16483615200420668
+5,1,Especialidad estándar,numericas__humedad,0.031307736204212205,0.031307736204212205
+5,1,Especialidad estándar,numericas__defectos_categoria_1,-0.07066527137970756,0.07066527137970756
+5,1,Especialidad estándar,numericas__defectos_categoria_2,-0.00638405999229913,0.00638405999229913
+5,2,Especialidad alta,categoricas__pais_origen_Brazil,-0.04077159360879549,0.04077159360879549
+5,2,Especialidad alta,categoricas__pais_origen_Burundi,-0.022875259392316702,0.022875259392316702
+5,2,Especialidad alta,categoricas__pais_origen_China,0.039930616648555885,0.039930616648555885
+5,2,Especialidad alta,categoricas__pais_origen_Colombia,-0.30152037264464593,0.30152037264464593
+5,2,Especialidad alta,categoricas__pais_origen_Costa Rica,0.25263095008929337,0.25263095008929337
+5,2,Especialidad alta,categoricas__pais_origen_Cote d'Ivoire,-0.0048570077405145256,0.0048570077405145256
+5,2,Especialidad alta,categoricas__pais_origen_Ecuador,-0.01389092498581537,0.01389092498581537
+5,2,Especialidad alta,categoricas__pais_origen_El Salvador,0.2811301198158261,0.2811301198158261
+5,2,Especialidad alta,categoricas__pais_origen_Ethiopia,0.5701369565343405,0.5701369565343405
+5,2,Especialidad alta,categoricas__pais_origen_Guatemala,-0.30041395876908383,0.30041395876908383
+5,2,Especialidad alta,categoricas__pais_origen_Haiti,-0.10558321965987524,0.10558321965987524
+5,2,Especialidad alta,categoricas__pais_origen_Honduras,-0.2823032234877648,0.2823032234877648
+5,2,Especialidad alta,categoricas__pais_origen_India,-0.09013197946194676,0.09013197946194676
+5,2,Especialidad alta,categoricas__pais_origen_Indonesia,-0.015815523309457246,0.015815523309457246
+5,2,Especialidad alta,categoricas__pais_origen_Kenya,0.4020632283165592,0.4020632283165592
+5,2,Especialidad alta,categoricas__pais_origen_Laos,-0.023780902672019752,0.023780902672019752
+5,2,Especialidad alta,categoricas__pais_origen_Malawi,-0.09515899521611929,0.09515899521611929
+5,2,Especialidad alta,categoricas__pais_origen_Mauritius,-0.0005767252885517051,0.0005767252885517051
+5,2,Especialidad alta,categoricas__pais_origen_Mexico,-0.5189792449238357,0.5189792449238357
+5,2,Especialidad alta,categoricas__pais_origen_Myanmar,-0.04861881962947694,0.04861881962947694
+5,2,Especialidad alta,categoricas__pais_origen_Nicaragua,-0.10802156196158955,0.10802156196158955
+5,2,Especialidad alta,categoricas__pais_origen_Panama,0.18632565605777285,0.18632565605777285
+5,2,Especialidad alta,categoricas__pais_origen_Peru,0.4472786452344752,0.4472786452344752
+5,2,Especialidad alta,categoricas__pais_origen_Philippines,-0.0672192401429368,0.0672192401429368
+5,2,Especialidad alta,categoricas__pais_origen_Rwanda,-0.026786811617395833,0.026786811617395833
+5,2,Especialidad alta,categoricas__pais_origen_Taiwan,0.151464457031613,0.151464457031613
+5,2,Especialidad alta,"categoricas__pais_origen_Tanzania, United Republic Of",-0.25395099199790616,0.25395099199790616
+5,2,Especialidad alta,categoricas__pais_origen_Thailand,-0.07366986819562468,0.07366986819562468
+5,2,Especialidad alta,categoricas__pais_origen_Uganda,0.1850731944413973,0.1850731944413973
+5,2,Especialidad alta,categoricas__pais_origen_United States,-0.038886947023416836,0.038886947023416836
+5,2,Especialidad alta,categoricas__pais_origen_United States (Hawaii),0.17377119942619734,0.17377119942619734
+5,2,Especialidad alta,categoricas__pais_origen_United States (Puerto Rico),-0.04400332632671331,0.04400332632671331
+5,2,Especialidad alta,categoricas__pais_origen_Vietnam,-0.09354739533100781,0.09354739533100781
+5,2,Especialidad alta,categoricas__pais_origen_Zambia,-0.011971439206823819,0.011971439206823819
+5,2,Especialidad alta,categoricas__variedad_Arusha,-0.06442455253761242,0.06442455253761242
+5,2,Especialidad alta,categoricas__variedad_Blue Mountain,-0.019520652565217934,0.019520652565217934
+5,2,Especialidad alta,categoricas__variedad_Bourbon,-0.14595903864134976,0.14595903864134976
+5,2,Especialidad alta,categoricas__variedad_Catimor,0.07742440129131432,0.07742440129131432
+5,2,Especialidad alta,categoricas__variedad_Catuai,-0.2770187150567347,0.2770187150567347
+5,2,Especialidad alta,categoricas__variedad_Caturra,-0.046787531772298226,0.046787531772298226
+5,2,Especialidad alta,categoricas__variedad_Ethiopian Heirlooms,-0.015071059421634154,0.015071059421634154
+5,2,Especialidad alta,categoricas__variedad_Ethiopian Yirgacheffe,0.020846456319617682,0.020846456319617682
+5,2,Especialidad alta,categoricas__variedad_Gesha,0.056318455541031286,0.056318455541031286
+5,2,Especialidad alta,categoricas__variedad_Hawaiian Kona,0.229356049776126,0.229356049776126
+5,2,Especialidad alta,categoricas__variedad_Java,-0.06181137399990047,0.06181137399990047
+5,2,Especialidad alta,categoricas__variedad_Mandheling,-0.08490618501587528,0.08490618501587528
+5,2,Especialidad alta,categoricas__variedad_Marigojipe,-0.023423967435014854,0.023423967435014854
+5,2,Especialidad alta,categoricas__variedad_Moka Peaberry,-0.004172686826260704,0.004172686826260704
+5,2,Especialidad alta,categoricas__variedad_Mundo Novo,0.04395430066121811,0.04395430066121811
+5,2,Especialidad alta,categoricas__variedad_Other,0.13860230650488792,0.13860230650488792
+5,2,Especialidad alta,categoricas__variedad_Pacamara,0.299145762765263,0.299145762765263
+5,2,Especialidad alta,categoricas__variedad_Pacas,-0.15654660358506625,0.15654660358506625
+5,2,Especialidad alta,categoricas__variedad_Pache Comun,-0.038886947023416836,0.038886947023416836
+5,2,Especialidad alta,categoricas__variedad_Peaberry,-0.14773411344482879,0.14773411344482879
+5,2,Especialidad alta,categoricas__variedad_Ruiru 11,-0.0009260579984575142,0.0009260579984575142
+5,2,Especialidad alta,categoricas__variedad_SL14,0.14600401280559341,0.14600401280559341
+5,2,Especialidad alta,categoricas__variedad_SL28,0.11347645325808223,0.11347645325808223
+5,2,Especialidad alta,categoricas__variedad_SL34,0.30617336407274676,0.30617336407274676
+5,2,Especialidad alta,categoricas__variedad_Sulawesi,-0.0064542186392466255,0.0064542186392466255
+5,2,Especialidad alta,categoricas__variedad_Sumatra,0.22449462503757928,0.22449462503757928
+5,2,Especialidad alta,categoricas__variedad_Sumatra Lintong,0.19340394584101506,0.19340394584101506
+5,2,Especialidad alta,categoricas__variedad_Typica,-0.5699113609491824,0.5699113609491824
+5,2,Especialidad alta,categoricas__variedad_Yellow Bourbon,-0.07917537796004272,0.07917537796004272
+5,2,Especialidad alta,categoricas__metodo_procesamiento_Natural / Dry,0.25239311834237527,0.25239311834237527
+5,2,Especialidad alta,categoricas__metodo_procesamiento_Other,-0.04946165303140001,0.04946165303140001
+5,2,Especialidad alta,categoricas__metodo_procesamiento_Pulped natural / honey,0.057533257555374404,0.057533257555374404
+5,2,Especialidad alta,categoricas__metodo_procesamiento_Semi-washed / Semi-pulped,0.2783458652084846,0.2783458652084846
+5,2,Especialidad alta,categoricas__metodo_procesamiento_Washed / Wet,-0.4323408970725018,0.4323408970725018
+5,2,Especialidad alta,categoricas__color_Blue-Green,0.0033140166856963265,0.0033140166856963265
+5,2,Especialidad alta,categoricas__color_Bluish-Green,0.07860857312759019,0.07860857312759019
+5,2,Especialidad alta,categoricas__color_Green,0.024547101189092355,0.024547101189092355
+5,2,Especialidad alta,numericas__altitud_metros,0.6309588832377622,0.6309588832377622
+5,2,Especialidad alta,numericas__humedad,-0.28649895059911606,0.28649895059911606
+5,2,Especialidad alta,numericas__defectos_categoria_1,-0.056872447174339105,0.056872447174339105
+5,2,Especialidad alta,numericas__defectos_categoria_2,-0.4333489468058212,0.4333489468058212

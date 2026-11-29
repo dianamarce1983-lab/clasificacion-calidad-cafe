@@ -1,0 +1,29 @@
+{
+    "algoritmo": "Regresion logistica multinomial",
+    "bloque": 6,
+    "estado": "TUNING_CERRADO_MODELOS_FINALES_CONGELADOS",
+    "tratamiento_origen": "B5-10",
+    "configuracion_final": {
+        "C": 0.1,
+        "l1_ratio": 0.0,
+        "class_weight": "balanced",
+        "penalty": "elasticnet",
+        "solver": "saga",
+        "max_iter": 10000,
+        "tol": 0.0001,
+        "random_state": 2026
+    },
+    "f1_macro_b5": 0.458796665427562,
+    "f1_macro_confirmado": 0.45879666542756203,
+    "diferencia_reproduccion": 5.551115123125783e-17,
+    "balanced_accuracy_cv": 0.6008853777192079,
+    "recall_no_especialidad_cv": 0.6672085385878489,
+    "recall_estandar_cv": 0.5089770063344805,
+    "recall_alta_cv": 0.6264705882352941,
+    "rescates_cv": 0,
+    "rescates_modelos_finales": 0,
+    "n_modelos_finales": 5,
+    "n_entrenamiento_por_modelo": 1047,
+    "integracion_futura_prueba": "Modelo_i sobre prueba_imp_i; promedio de probabilidades; argmax.",
+    "prueba_utilizada": false
+}

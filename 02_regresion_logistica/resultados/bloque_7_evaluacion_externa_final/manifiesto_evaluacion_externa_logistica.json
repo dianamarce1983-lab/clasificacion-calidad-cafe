@@ -1,0 +1,32 @@
+{
+    "algoritmo": "Regresion logistica multinomial",
+    "bloque": 7,
+    "estado": "EVALUACION_EXTERNA_FINAL_COMPLETADA",
+    "configuracion_final": {
+        "C": 0.1,
+        "l1_ratio": 0.0,
+        "class_weight": "balanced",
+        "penalty": "elasticnet",
+        "solver": "saga",
+        "max_iter": 10000,
+        "tol": 0.0001,
+        "random_state": 2026
+    },
+    "n_test": 263,
+    "distribucion_test": {
+        "No especialidad": 36,
+        "Especialidad estándar": 205,
+        "Especialidad alta": 22
+    },
+    "n_modelos": 5,
+    "integracion": "Modelo_i sobre prueba_imp_i; promedio de probabilidades entre 5 modelos; renormalizacion defensiva; argmax.",
+    "f1_macro_test": 0.47044844628921495,
+    "balanced_accuracy_test": 0.5829021926582901,
+    "accuracy_test": 0.5551330798479087,
+    "precision_macro_test": 0.47650700553926356,
+    "recall_no_especialidad_test": 0.6666666666666666,
+    "recall_estandar_test": 0.5365853658536586,
+    "recall_alta_test": 0.5454545454545454,
+    "log_loss_test": 0.918323104301327,
+    "retuning_posterior": false
+}

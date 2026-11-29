@@ -1,0 +1,11 @@
+# Entorno para los análisis complementarios (05_analisis_complementarios) y los scripts de Random Forest.
+# Los notebooks de 02_regresion_logistica y 04_xgboost se ejecutaron en Google Colab (ver README).
+numpy
+pandas
+scipy
+scikit-learn>=1.8
+xgboost==3.4.1
+joblib
+matplotlib
+openpyxl
+jupyter

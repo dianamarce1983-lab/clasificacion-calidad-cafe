@@ -1,0 +1,6 @@
+﻿imputacion,archivo_modelo,n_entrenamiento,n_features_transformadas,n_iter,rescate_convergencia,max_iter_usado,tiempo_segundos,convergence_warning_final
+1,regresion_logistica_final_imp_1.joblib,1047,75,1193,False,10000,0.44371355600003426,False
+2,regresion_logistica_final_imp_2.joblib,1047,75,1324,False,10000,0.48904209700003776,False
+3,regresion_logistica_final_imp_3.joblib,1047,75,1213,False,10000,0.4374495210000191,False
+4,regresion_logistica_final_imp_4.joblib,1047,75,1107,False,10000,0.3859602320000022,False
+5,regresion_logistica_final_imp_5.joblib,1047,75,1226,False,10000,0.45828806100001884,False
