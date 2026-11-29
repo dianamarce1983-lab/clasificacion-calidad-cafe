@@ -1,0 +1,47 @@
+{
+    "bloque": 10,
+    "nombre": "cierre_confirmacion_modelos_finales",
+    "version_datos": "split_80_20_corregido",
+    "hiperparametros_finales": {
+        "max_depth": 12,
+        "min_child_weight": 7,
+        "learning_rate": 0.1,
+        "n_estimators": 150,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "gamma": 0.0,
+        "reg_lambda": 1.0,
+        "reg_alpha": 0.01,
+        "ponderacion": "balanced"
+    },
+    "confirmacion_cv": {
+        "n_ajustes": 75,
+        "f1_macro_medio": 0.5305658559531603,
+        "referencia_b9_02_exacta_si_disponible": 0.5305658559531603,
+        "referencia_b9_02_redondeada": 0.530566,
+        "reproduce_b9_02": true
+    },
+    "modelos_finales": {
+        "n_modelos": 5,
+        "formato": "joblib",
+        "pipeline_completo": true,
+        "serializacion_verificada": true
+    },
+    "n_observaciones_entrenamiento": 1047,
+    "conteos_clase_entrenamiento": {
+        "No especialidad": 144,
+        "Especialidad estándar": 819,
+        "Especialidad alta": 84
+    },
+    "predicciones_oof_por_registro": 15,
+    "conjunto_prueba_utilizado": false,
+    "proximo_paso": "evaluacion_externa_final_sobre_cinco_imputaciones_de_prueba",
+    "estandar_grafico": {
+        "paleta": "viridis",
+        "png_dpi": 600,
+        "formatos_vectoriales": [
+            "pdf",
+            "svg"
+        ]
+    }
+}

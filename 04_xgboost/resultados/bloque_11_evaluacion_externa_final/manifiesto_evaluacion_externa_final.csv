@@ -1,0 +1,10 @@
+﻿elemento,estado
+Modelo,XGBoost
+Configuración,Congelada antes de abrir prueba
+Modelos finales,"5 pipelines, uno por imputación"
+Bases de prueba,"5 imputaciones, 263 registros cada una"
+Integración,Promedio de probabilidades por registro
+Evaluación externa,Una única evaluación final sobre 263 registros
+F1-macro final,0.4626477122
+Balanced accuracy final,0.4778516876
+Uso posterior de prueba,No utilizar para reajustar hiperparámetros

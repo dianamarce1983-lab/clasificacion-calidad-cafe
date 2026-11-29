@@ -1,0 +1,8 @@
+﻿elemento,estado
+Hiperparámetros,Congelados antes de la evaluación externa
+Configuración final,max_depth=12; min_child_weight=7; learning_rate=0.10; n_estimators=150; subsample=1; colsample_bytree=1; gamma=0; reg_lambda=1; reg_alpha=0.01; balanced
+Confirmación CV,75 ajustes; F1-macro medio=0.5305658560
+Reproducción de B9-02,Sí
+Modelos finales,"5 pipelines completos, uno por imputación"
+Conjunto de prueba,NO utilizado
+Próximo paso,Evaluación externa única sobre las cinco imputaciones de prueba

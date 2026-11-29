@@ -1,0 +1,24 @@
+{
+    "modelo": "XGBoost",
+    "version_datos": "split_80_20_corregido",
+    "semilla_base": 2026,
+    "n_folds": 5,
+    "n_repeticiones": 3,
+    "n_splits_totales": 15,
+    "semillas_repeticiones": [
+        2026,
+        2027,
+        2028
+    ],
+    "estratificacion": "categoria_calidad",
+    "folds_comunes_entre_imputaciones": true,
+    "folds_maestros_nuevo_split_80_20": true,
+    "n_imputaciones": 5,
+    "n_observaciones": 1047,
+    "conteos_clase_entrenamiento": {
+        "No especialidad": 144,
+        "Especialidad estándar": 819,
+        "Especialidad alta": 84
+    },
+    "conjunto_prueba_utilizado": false
+}

@@ -1,0 +1,33 @@
+{
+    "bloque": 11,
+    "nombre": "evaluacion_externa_final_prueba",
+    "version_datos": "split_80_20_corregido",
+    "n_prueba": 263,
+    "conteos_clase_prueba": {
+        "No especialidad": 36,
+        "Especialidad estándar": 205,
+        "Especialidad alta": 22
+    },
+    "n_modelos_finales": 5,
+    "n_imputaciones_prueba": 5,
+    "correspondencia_modelo_prueba": "Modelo_i aplicado exclusivamente a Prueba_i",
+    "integracion": "promedio de probabilidades de los cinco modelos por registro",
+    "normalizacion_probabilidades": true,
+    "metricas_finales": {
+        "f1_macro": 0.46264771216896045,
+        "balanced_accuracy": 0.4778516876077852,
+        "accuracy": 0.6501901140684411,
+        "precision_macro": 0.4543971631205674,
+        "mlogloss": 0.724621913394726
+    },
+    "hiperparametros_modificados_despues_de_prueba": false,
+    "evaluacion_externa_unica": true,
+    "estandar_grafico": {
+        "paleta": "viridis",
+        "png_dpi": 600,
+        "formatos_vectoriales": [
+            "pdf",
+            "svg"
+        ]
+    }
+}
