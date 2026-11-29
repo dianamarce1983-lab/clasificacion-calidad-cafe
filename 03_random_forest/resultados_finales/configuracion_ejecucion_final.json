@@ -1,0 +1,35 @@
+{
+    "nombre_configuracion": "C53",
+    "estado": "configuracion_final",
+    "modelo": "RandomForestClassifier",
+    "criterio_seleccion": "F1 macro competitivo con mejor equilibrio entre clases y mayor estabilidad entre imputaciones",
+    "hiperparametros": {
+        "n_estimators": 100,
+        "max_features": null,
+        "max_depth": null,
+        "min_samples_split": 20,
+        "min_samples_leaf": 3,
+        "class_weight": "balanced_subsample",
+        "criterion": "entropy",
+        "bootstrap": true,
+        "max_samples": 0.5,
+        "ccp_alpha": 0.0,
+        "random_state": 2026,
+        "n_jobs": -1
+    },
+    "validacion_cruzada": {
+        "f1_macro_media": 0.5586162074,
+        "balanced_accuracy_media": 0.582332481,
+        "recall_clase_0_media": 0.5332512,
+        "recall_clase_1_media": 0.8020305,
+        "recall_clase_2_media": 0.4117157,
+        "desviacion_f1_entre_imputaciones": 0.0040772,
+        "evaluaciones": 75
+    },
+    "etapa": "evaluacion externa final",
+    "modelos_entrenados": 5,
+    "registros_entrenamiento_por_modelo": 1047,
+    "correspondencia": "RF_i predice prueba_imp_i",
+    "predicciones_por_registro": 5,
+    "combinacion": "promedio de cinco matrices de probabilidades"
+}

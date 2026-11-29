@@ -1,0 +1,49 @@
+{
+    "nombre_busqueda": "intermedia_24300",
+    "semilla_modelo": 2026,
+    "grid": {
+        "n_estimators": [
+            100,
+            500,
+            1000
+        ],
+        "max_features": [
+            "sqrt",
+            0.5,
+            null
+        ],
+        "max_depth": [
+            5,
+            15,
+            null
+        ],
+        "min_samples_split": [
+            2,
+            20
+        ],
+        "min_samples_leaf": [
+            1,
+            10
+        ],
+        "class_weight": [
+            null,
+            "balanced",
+            "balanced_subsample"
+        ],
+        "criterion": [
+            "gini"
+        ],
+        "bootstrap": [
+            true
+        ],
+        "max_samples": [
+            null
+        ],
+        "ccp_alpha": [
+            0.0
+        ],
+        "random_state": [
+            2026
+        ]
+    }
+}

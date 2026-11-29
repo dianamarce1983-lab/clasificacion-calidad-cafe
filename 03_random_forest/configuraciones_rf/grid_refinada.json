@@ -1,0 +1,48 @@
+{
+    "nombre_busqueda": "refinada_6000",
+    "semilla_modelo": 2026,
+    "grid": {
+        "n_estimators": [
+            100
+        ],
+        "max_features": [
+            null
+        ],
+        "max_depth": [
+            null
+        ],
+        "min_samples_split": [
+            10,
+            15,
+            20,
+            25,
+            30
+        ],
+        "min_samples_leaf": [
+            1,
+            2,
+            3,
+            5
+        ],
+        "class_weight": [
+            "balanced_subsample"
+        ],
+        "criterion": [
+            "gini",
+            "entropy"
+        ],
+        "bootstrap": [
+            true
+        ],
+        "max_samples": [
+            0.5,
+            null
+        ],
+        "ccp_alpha": [
+            0.0
+        ],
+        "random_state": [
+            2026
+        ]
+    }
+}

@@ -1,0 +1,2 @@
+﻿n_registros,accuracy,balanced_accuracy,f1_macro,precision_clase_0,recall_clase_0,f1_clase_0,soporte_clase_0,precision_clase_1,recall_clase_1,f1_clase_1,soporte_clase_1,precision_clase_2,recall_clase_2,f1_clase_2,soporte_clase_2,conjunto
+263,0.6463878326996197,0.4644411595631108,0.4540000897384125,0.23728813559322035,0.3888888888888889,0.29473684210526313,36,0.8064516129032258,0.7317073170731707,0.7672634271099744,205,0.3333333333333333,0.2727272727272727,0.3,22,prueba
