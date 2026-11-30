@@ -4,6 +4,7 @@ Código, datos y resultados del trabajo de grado *Clasificación de la calidad d
 sensoriales utilizando modelos de aprendizaje automático supervisado*.
 
 **Autores:** David A. Cediel Páez · Diana M. Ferrucho Sánchez · Angie M. Pabón Céspedes
+
 **Programa:** Maestría en Analítica de Datos, Facultad de Ingeniería y Ciencias Básicas, Universidad Central · 2026
 
 El estudio compara tres clasificadores (regresión logística multinomial, Random Forest y XGBoost) para predecir la categoría
