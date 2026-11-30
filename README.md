@@ -37,6 +37,27 @@ Los tres modelos usan las mismas bases imputadas y los mismos 15 folds (3 repeti
 2028), guardados en `datos/particion/asignacion_folds.csv`. La selección de hiperparámetros se basó en el F1-macro, y la
 evaluación final promedia las probabilidades de los cinco modelos ajustados sobre las cinco bases imputadas.
 
+## Reproducibilidad
+
+**Orden de ejecución.** Seguir los pasos de la tabla anterior: 1 → 2 → 3 → 4 → 5. Para la regresión logística, ejecutar antes
+el bloque 1 de XGBoost, que genera los folds maestros. Los pasos 2, 3 y 4 son independientes entre sí una vez existen las
+bases imputadas y los folds.
+
+**Semillas.** Todo el estudio usa la semilla 2026.
+
+| Etapa | Semilla |
+|---|---|
+| Partición 80/20 estratificada (`rsample::initial_split`) | `set.seed(2026)` |
+| Imputación MICE del entrenamiento | `seed = 2026` |
+| Imputación de la prueba (`mice.mids`) | continúa el generador guardado en el objeto `mids` |
+| Validación cruzada 3 × 5 | 2026, 2027 y 2028 (una por repetición) |
+| Regresión logística, Random Forest y XGBoost | `random_state = 2026` |
+| Análisis complementarios (permutaciones, bootstrap, folds agrupados) | 2026; folds agrupados 2026–2028; MICE por fold `2026 + número de split` |
+
+Los modelos finales y las predicciones de prueba están guardados, así que los resultados de la tesis pueden verificarse sin
+reentrenar. El notebook `05_analisis_complementarios/notebooks/00_verificacion_insumos.ipynb` comprueba que los modelos
+guardados reproducen exactamente las métricas reportadas.
+
 ## Cómo reproducir
 
 **R (paso 1).** Abrir los R Markdown en RStudio con `datos/base_final_cafe.xlsx` en el directorio de trabajo y ejecutar
@@ -68,13 +89,41 @@ regresión logística multinomial tiene una exactitud balanceada significativame
 recomendado en la tesis. Los análisis de la carpeta `05_analisis_complementarios` muestran que la altitud es el predictor más
 relevante en los tres modelos.
 
+## Datos incluidos y no incluidos
+
+**Incluidos:** la base original de LeDoux (2018); la base final depurada (`base_final_cafe.xlsx`, 1.310 lotes, 12
+variables); las cinco bases imputadas de entrenamiento y de prueba; la asignación de folds; los modelos finales de los tres
+algoritmos; las configuraciones seleccionadas; las predicciones y métricas en el conjunto de prueba, y todos los resultados de
+los análisis complementarios.
+
+**No incluidos, por tamaño o porque se regeneran con el código del repositorio:**
+
+| Qué | Cómo obtenerlo |
+|---|---|
+| Resultados intermedios de cada bloque de búsqueda de hiperparámetros (regresión logística bloques 2–5, XGBoost bloques 2–9, Random Forest `analisis_busqueda/`) | Ejecutar los notebooks o scripts correspondientes; las tablas resumen quedaron visibles en las salidas de cada notebook |
+| Las 15 bases imputadas por fold del análisis de sensibilidad | Ejecutar `05_analisis_complementarios/scripts_R/03_imputacion_por_pliegue.R` (unos 6 minutos) |
+| Figuras de la tesis | Se generan con los scripts de figuras (`09`, `90` y `91` en Random Forest) y con los notebooks |
+
+Todos los registros provienen de la base pública del CQI recopilada por LeDoux (2018). Esa base incluye los nombres de
+propietarios y fincas tal como fueron publicados; en este estudio el propietario solo se usó para agrupar lotes en la
+validación cruzada agrupada. No se agregó información privada.
+
+## Trabajo de grado
+
+Cediel, D. A., Ferrucho, D. M., & Pabón, A. M. (2026). *Clasificación de la calidad del café arábica mediante variables no
+sensoriales utilizando modelos de aprendizaje automático supervisado* [Trabajo de grado de maestría, Universidad Central].
+
+El enlace al documento se agregará cuando esté publicado en el repositorio institucional de la universidad.
+
 ## Versiones
 
 Los modelos finales de la regresión logística se guardaron con scikit-learn 1.6.1 (Colab); los de Random Forest y XGBoost,
 con scikit-learn 1.9 y xgboost 3.4.1. Para los análisis complementarios, ver `requirements.txt`.
 
-## Datos
+## Fuente de los datos
 
 `datos/fuente/arabica_data_cleaned.csv` proviene de LeDoux (2018), *Coffee Quality Database*
 (https://github.com/jldbc/coffee-quality-database), con licencia MIT. El diccionario de la base final está en
 `datos/DICCIONARIO_DATOS.md`.
+
+
